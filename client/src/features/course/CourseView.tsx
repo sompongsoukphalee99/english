@@ -90,6 +90,30 @@ export function CourseView() {
     return idx >= 0 ? idx : COURSE.length - 1;
   }, [levelStates]);
 
+  const activeLevel = COURSE[activeLevelIdx];
+  const activeState = levelStates[activeLevelIdx];
+  const nextContinueUnit = useMemo(
+    () => activeLevel.units.find((u) => !isUnitDone(u, progress)) ?? null,
+    [activeLevel, progress]
+  );
+
+  function handleContinueLearning() {
+    if (nextContinueUnit) {
+      goTo(nextContinueUnit.go.v, {
+        cat: nextContinueUnit.go.cat,
+        set: nextContinueUnit.go.set,
+      });
+      return;
+    }
+    if (!activeState.examPassed) {
+      setSelectedLevel(activeLevelIdx);
+      setSection("path");
+      startExam(activeLevelIdx);
+      return;
+    }
+    setSection("stats");
+  }
+
   const [selectedLevel, setSelectedLevel] = useState<number>(activeLevelIdx);
   const currentLi = Math.min(selectedLevel, COURSE.length - 1);
   const currentLevel = COURSE[currentLi];
@@ -230,13 +254,21 @@ export function CourseView() {
 
           <button
             className="btn btn-primary px-4 py-2.5 text-sm"
-            onClick={() => {
-              setSelectedLevel(activeLevelIdx);
-              setSection("path");
-            }}
+            onClick={handleContinueLearning}
+            title={
+              nextContinueUnit
+                ? `ບົດຕໍ່ໄປ: ${nextContinueUnit.t}`
+                : !activeState.examPassed
+                ? `ເລີ່ມສອບທ້າຍລະດັບ ${activeLevelIdx + 1}`
+                : "ເບິ່ງໃບປະກາດຈົບຫຼັກສູດ"
+            }
           >
             <Play className="h-4 w-4 fill-current" />
-            ຮຽນຕໍ່ເລີຍ
+            {nextContinueUnit
+              ? "ຮຽນຕໍ່ເລີຍ"
+              : !activeState.examPassed
+              ? `ສອບລະດັບ ${activeLevelIdx + 1}`
+              : "ເບິ່ງໃບປະກາດ"}
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
