@@ -31,9 +31,23 @@ export const saveInkSchema = z.object({
   score: z.number().int().min(0).max(100),
 });
 
+export const updateProfileSchema = z.object({
+  displayName: z.string().trim().min(1, "ຊື່ສະແດງຫ້າມວ່າງ").max(40).optional(),
+  avatarUrl: z
+    .string()
+    .max(350_000, "ໄຟລ໌ຮູບໃຫຍ່ເກີນໄປ")
+    .refine(
+      (v) => v === "" || v.startsWith("data:image/") || v.startsWith("https://"),
+      "ຮູບແບບຮູບພາບບໍ່ຖືກຕ້ອງ"
+    )
+    .nullable()
+    .optional(),
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type RequestOtpInput = z.infer<typeof requestOtpSchema>;
 export type VerifyOtpInput = z.infer<typeof verifyOtpSchema>;
 export type SyncProgressInput = z.infer<typeof syncProgressSchema>;
 export type SaveInkInput = z.infer<typeof saveInkSchema>;
+export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;

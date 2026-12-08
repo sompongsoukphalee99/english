@@ -44,6 +44,7 @@ import { DAILY_GOAL, getDueSrsWords, getStreakNow, todayKey } from "../lib/utils
 import { AuthModal } from "./AuthModal";
 import { ConfettiBurst } from "./ConfettiBurst";
 import { TeacherMascot } from "./TeacherMascot";
+import { UserAvatar } from "./UserAvatar";
 
 interface NavItem {
   id: ViewId;
@@ -260,17 +261,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <button
-            className="btn w-full justify-between px-3 py-1.5 text-xs"
+            className="btn w-full justify-between px-2.5 py-1.5 text-xs"
             onClick={() => setAuthOpen(true)}
           >
-            <span className="inline-flex items-center gap-1.5 truncate">
-              {syncStatus === "offline" ? (
-                <CloudOff className="h-3.5 w-3.5 text-[var(--muted)]" />
-              ) : user ? (
-                <Cloud className="h-3.5 w-3.5 text-[var(--ok)]" />
-              ) : (
-                <User className="h-3.5 w-3.5 text-[var(--accent)]" />
-              )}
+            <span className="inline-flex items-center gap-2 truncate">
+              <UserAvatar user={user} size="sm" />
               <span className="truncate">{user ? user.displayName : "Sync ບັນຊີ"}</span>
             </span>
             <span className="text-[10px] text-[var(--muted)]">
@@ -334,15 +329,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
               </button>
               <button
-                className="btn px-2 py-1 text-xs lg:hidden"
+                className="ml-1 flex cursor-pointer items-center justify-center rounded-full transition-transform hover:scale-105 active:scale-95"
                 onClick={() => setAuthOpen(true)}
-                title="ບັນຊີ & Sync"
+                title={user ? `${user.displayName} — ໂປຣໄຟລ໌ & Sync` : "ເຂົ້າສູ່ລະບົບ / ໂປຣໄຟລ໌"}
+                aria-label="ໂປຣໄຟລ໌"
               >
-                {user ? (
-                  <Cloud className="h-3.5 w-3.5 text-[var(--ok)]" />
-                ) : (
-                  <User className="h-3.5 w-3.5 text-[var(--accent)]" />
-                )}
+                <UserAvatar user={user} size="md" />
               </button>
             </div>
           </div>

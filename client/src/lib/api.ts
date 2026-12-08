@@ -50,6 +50,12 @@ export const api = {
   googleAuthStatus: () =>
     request<{ configured: boolean; redirectUri: string }>("/api/auth/google/status"),
 
+  updateProfile: (payload: { displayName?: string; avatarUrl?: string | null }) =>
+    request<{ user: UserPublic }>("/api/auth/profile", {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    }),
+
   logout: () =>
     request<{ loggedOut: boolean }>("/api/auth/logout", {
       method: "POST",

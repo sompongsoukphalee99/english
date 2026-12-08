@@ -23,7 +23,7 @@ export const requireAuth = createMiddleware<AuthEnv>(async (c, next) => {
 
   const row = db
     .prepare(
-      `SELECT u.id, u.username, u.email, u.display_name, u.created_at, s.expires_at
+      `SELECT u.id, u.username, u.email, u.display_name, u.avatar_url, u.created_at, s.expires_at
        FROM sessions s
        JOIN users u ON u.id = s.user_id
        WHERE s.token = ?`
@@ -34,6 +34,7 @@ export const requireAuth = createMiddleware<AuthEnv>(async (c, next) => {
         username: string;
         email: string | null;
         display_name: string;
+        avatar_url: string | null;
         created_at: number;
         expires_at: number;
       }
@@ -54,6 +55,7 @@ export const requireAuth = createMiddleware<AuthEnv>(async (c, next) => {
     username: row.username,
     email: row.email ?? null,
     displayName: row.display_name,
+    avatarUrl: row.avatar_url ?? null,
     createdAt: row.created_at,
   });
   c.set("sessionToken", token);

@@ -6,6 +6,7 @@ import {
   loginSchema,
   registerSchema,
   requestOtpSchema,
+  updateProfileSchema,
   verifyOtpSchema,
 } from "@english/shared";
 import { db } from "../db/client.js";
@@ -50,6 +51,11 @@ function makeUniqueUsername(email: string): string {
   return `${base}_${suffix}`;
 }
 
+function gravatarUrl(email: string): string {
+  const hash = crypto.createHash("md5").update(email.trim().toLowerCase()).digest("hex");
+  return `https://www.gravatar.com/avatar/${hash}?d=404&s=160`;
+}
+
 authRoutes.post("/register", async (c) => {
   const body = await c.req.json().catch(() => null);
   const parsed = registerSchema.safeParse(body);
@@ -82,12 +88,13 @@ authRoutes.post("/register", async (c) => {
 
   const id = generateId();
   const username = makeUniqueUsername(email);
+  const avatarUrl = gravatarUrl(email);
   const now = Date.now();
   const passwordHash = hashPassword(password);
 
   db.prepare(
-    "INSERT INTO users (id, username, email, display_name, password_hash, created_at) VALUES (?, ?, ?, ?, ?, ?)"
-  ).run(id, username, email, displayName, passwordHash, now);
+    "INSERT INTO users (id, username, email, display_name, avatar_url, password_hash, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
+  ).run(id, username, email, displayName, avatarUrl, passwordHash, now);
 
   db.prepare(
     "INSERT INTO user_progress (user_id, data_json, version, updated_at) VALUES (?, ?, 1, ?)"
@@ -99,7 +106,7 @@ authRoutes.post("/register", async (c) => {
   return c.json(
     {
       ok: true,
-      data: { user: { id, username, email, displayName, createdAt: now } },
+      data: { user: { id, username, email, displayName, avatarUrl, createdAt: now } },
     },
     201
   );
@@ -118,7 +125,7 @@ authRoutes.post("/login", async (c) => {
   const { email, password } = parsed.data;
   const user = db
     .prepare(
-      "SELECT id, username, email, display_name, password_hash, created_at FROM users WHERE email = ? OR username = ?"
+      "SELECT id, username, email, display_name, avatar_url, password_hash, created_at FROM users WHERE email = ? OR username = ?"
     )
     .get(email, email) as
     | {
@@ -126,6 +133,7 @@ authRoutes.post("/login", async (c) => {
         username: string;
         email: string | null;
         display_name: string;
+        avatar_url: string | null;
         password_hash: string;
         created_at: number;
       }
@@ -149,6 +157,7 @@ authRoutes.post("/login", async (c) => {
         username: user.username,
         email: user.email,
         displayName: user.display_name,
+        avatarUrl: user.avatar_url ?? (user.email ? gravatarUrl(user.email) : null),
         createdAt: user.created_at,
       },
     },
@@ -250,27 +259,35 @@ authRoutes.post("/otp/verify", async (c) => {
   db.prepare("DELETE FROM email_otps WHERE email = ?").run(email);
 
   let user = db
-    .prepare("SELECT id, username, email, display_name, created_at FROM users WHERE email = ?")
+    .prepare("SELECT id, username, email, display_name, avatar_url, created_at FROM users WHERE email = ?")
     .get(email) as
-    | { id: string; username: string; email: string; display_name: string; created_at: number }
+    | {
+        id: string;
+        username: string;
+        email: string;
+        display_name: string;
+        avatar_url: string | null;
+        created_at: number;
+      }
     | undefined;
 
   if (!user) {
     const id = generateId();
     const username = makeUniqueUsername(email);
     const name = displayName || email.split("@")[0];
+    const avatarUrl = gravatarUrl(email);
     const now = Date.now();
     const randomPassHash = hashPassword(generateToken());
 
     db.prepare(
-      "INSERT INTO users (id, username, email, display_name, password_hash, created_at) VALUES (?, ?, ?, ?, ?, ?)"
-    ).run(id, username, email, name, randomPassHash, now);
+      "INSERT INTO users (id, username, email, display_name, avatar_url, password_hash, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
+    ).run(id, username, email, name, avatarUrl, randomPassHash, now);
 
     db.prepare(
       "INSERT INTO user_progress (user_id, data_json, version, updated_at) VALUES (?, ?, 1, ?)"
     ).run(id, JSON.stringify(createEmptyProgress()), now);
 
-    user = { id, username, email, display_name: name, created_at: now };
+    user = { id, username, email, display_name: name, avatar_url: avatarUrl, created_at: now };
   }
 
   const { token } = issueSession(user.id);
@@ -284,6 +301,7 @@ authRoutes.post("/otp/verify", async (c) => {
         username: user.username,
         email: user.email,
         displayName: user.display_name,
+        avatarUrl: user.avatar_url ?? gravatarUrl(user.email),
         createdAt: user.created_at,
       },
     },
@@ -299,6 +317,47 @@ authRoutes.post("/logout", requireAuth, (c) => {
 
 authRoutes.get("/me", requireAuth, (c) => {
   return c.json({ ok: true, data: { user: c.get("user") } });
+});
+
+authRoutes.patch("/profile", requireAuth, async (c) => {
+  const current = c.get("user");
+  const body = await c.req.json().catch(() => null);
+  const parsed = updateProfileSchema.safeParse(body);
+  if (!parsed.success) {
+    return c.json(
+      {
+        ok: false,
+        error: {
+          code: "VALIDATION_ERROR",
+          message: parsed.error.issues[0]?.message || "ຂໍ້ມູນໂປຣໄຟລ໌ບໍ່ຖືກຕ້ອງ",
+        },
+      },
+      400
+    );
+  }
+
+  const nextDisplayName = parsed.data.displayName ?? current.displayName;
+  const nextAvatarUrl =
+    parsed.data.avatarUrl === undefined
+      ? current.avatarUrl
+      : parsed.data.avatarUrl || null;
+
+  db.prepare("UPDATE users SET display_name = ?, avatar_url = ? WHERE id = ?").run(
+    nextDisplayName,
+    nextAvatarUrl,
+    current.id
+  );
+
+  return c.json({
+    ok: true,
+    data: {
+      user: {
+        ...current,
+        displayName: nextDisplayName,
+        avatarUrl: nextAvatarUrl,
+      },
+    },
+  });
 });
 
 /* ---------------- Google OAuth 2.0 ---------------- */
@@ -389,30 +448,33 @@ authRoutes.get("/google/callback", async (c) => {
     });
     if (!profileRes.ok) return c.redirect("/?google_auth=error");
 
-    const profile = (await profileRes.json()) as { email?: string; name?: string };
+    const profile = (await profileRes.json()) as { email?: string; name?: string; picture?: string };
     const email = profile.email?.trim().toLowerCase();
     if (!email) return c.redirect("/?google_auth=error");
 
     let user = db
-      .prepare("SELECT id FROM users WHERE email = ?")
-      .get(email) as { id: string } | undefined;
+      .prepare("SELECT id, avatar_url FROM users WHERE email = ?")
+      .get(email) as { id: string; avatar_url: string | null } | undefined;
 
     if (!user) {
       const id = generateId();
       const username = makeUniqueUsername(email);
       const displayName = (profile.name || email.split("@")[0]).slice(0, 40);
+      const avatarUrl = profile.picture || gravatarUrl(email);
       const now = Date.now();
       const randomPassHash = hashPassword(generateToken());
 
       db.prepare(
-        "INSERT INTO users (id, username, email, display_name, password_hash, created_at) VALUES (?, ?, ?, ?, ?, ?)"
-      ).run(id, username, email, displayName, randomPassHash, now);
+        "INSERT INTO users (id, username, email, display_name, avatar_url, password_hash, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
+      ).run(id, username, email, displayName, avatarUrl, randomPassHash, now);
 
       db.prepare(
         "INSERT INTO user_progress (user_id, data_json, version, updated_at) VALUES (?, ?, 1, ?)"
       ).run(id, JSON.stringify(createEmptyProgress()), now);
 
-      user = { id };
+      user = { id, avatar_url: avatarUrl };
+    } else if (profile.picture && (!user.avatar_url || user.avatar_url.includes("gravatar.com"))) {
+      db.prepare("UPDATE users SET avatar_url = ? WHERE id = ?").run(profile.picture, user.id);
     }
 
     const { token } = issueSession(user.id);

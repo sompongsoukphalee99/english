@@ -90,6 +90,7 @@ export interface UserPublic {
   username: string;
   email: string | null;
   displayName: string;
+  avatarUrl: string | null;
   createdAt: number;
 }
 

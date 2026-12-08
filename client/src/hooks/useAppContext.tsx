@@ -67,6 +67,7 @@ interface AppContextValue {
   register: (email: string, password: string, displayName?: string) => Promise<string | null>;
   requestOtp: (email: string) => Promise<{ error?: string; devCode?: string; provider?: string }>;
   verifyOtp: (email: string, code: string, displayName?: string) => Promise<string | null>;
+  updateProfile: (payload: { displayName?: string; avatarUrl?: string | null }) => Promise<string | null>;
   logout: () => Promise<void>;
   syncNow: () => Promise<void>;
 }
@@ -421,6 +422,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [syncWithServer]
   );
 
+  const updateProfile = useCallback(
+    async (payload: { displayName?: string; avatarUrl?: string | null }): Promise<string | null> => {
+      const res = await api.updateProfile(payload);
+      if (!res.ok) return res.error.message;
+      setUser(res.data.user);
+      userRef.current = res.data.user;
+      return null;
+    },
+    []
+  );
+
   const logout = useCallback(async () => {
     await api.logout();
     setUser(null);
@@ -469,6 +481,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         register,
         requestOtp,
         verifyOtp,
+        updateProfile,
         logout,
         syncNow: () => syncWithServer(),
       }}

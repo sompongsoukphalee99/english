@@ -19,6 +19,7 @@ export function runMigrations(): void {
       username TEXT NOT NULL UNIQUE COLLATE NOCASE,
       email TEXT UNIQUE COLLATE NOCASE,
       display_name TEXT NOT NULL,
+      avatar_url TEXT,
       password_hash TEXT NOT NULL,
       created_at INTEGER NOT NULL
     );
@@ -71,10 +72,13 @@ export function runMigrations(): void {
     );
   `);
 
-  // Safe migration for existing databases created before `email` column existed
+  // Safe migration for existing databases
   const cols = db.prepare("PRAGMA table_info(users)").all() as { name: string }[];
   if (!cols.some((c) => c.name === "email")) {
     db.exec("ALTER TABLE users ADD COLUMN email TEXT;");
     db.exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email ON users(email COLLATE NOCASE);");
+  }
+  if (!cols.some((c) => c.name === "avatar_url")) {
+    db.exec("ALTER TABLE users ADD COLUMN avatar_url TEXT;");
   }
 }
