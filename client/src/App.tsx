@@ -1,3 +1,5 @@
+import React from "react";
+import { AlertTriangle, RotateCcw } from "lucide-react";
 import { AppShell } from "./components/AppShell";
 import { BuildView } from "./features/build/BuildView";
 import { CardsView } from "./features/cards/CardsView";
@@ -23,8 +25,50 @@ import { VerbsView } from "./features/verbs/VerbsView";
 import { WriteView } from "./features/write/WriteView";
 import { AppProvider, useApp } from "./hooks/useAppContext";
 
+class ViewErrorBoundary extends React.Component<
+  { children: React.ReactNode; onReset: () => void; viewKey: string },
+  { error: Error | null }
+> {
+  state: { error: Error | null } = { error: null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  componentDidUpdate(prevProps: { viewKey: string }) {
+    if (prevProps.viewKey !== this.props.viewKey && this.state.error) {
+      this.setState({ error: null });
+    }
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="card flex flex-col items-center gap-3 p-8 text-center">
+          <AlertTriangle className="h-8 w-8 text-[var(--mid)]" />
+          <div className="text-base font-bold">ເກີດຂໍ້ຜິດພາດໃນໜ້ານີ້</div>
+          <p className="max-w-md text-xs text-[var(--muted)]">
+            {this.state.error.message || "ບໍ່ສາມາດໂຫຼດໜ້ານີ້ໄດ້ຊົ່ວຄາວ"}
+          </p>
+          <button
+            className="btn btn-primary text-xs"
+            onClick={() => {
+              this.setState({ error: null });
+              this.props.onReset();
+            }}
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            ກັບຄືນໜ້າຫຼັກ
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 function ActiveView() {
-  const { view, ready } = useApp();
+  const { view, ready, goTo } = useApp();
 
   if (!ready) {
     return (
@@ -36,54 +80,83 @@ function ActiveView() {
     );
   }
 
+  let content: React.ReactNode;
   switch (view) {
     case "course":
-      return <CourseView />;
+      content = <CourseView />;
+      break;
     case "write":
-      return <WriteView />;
+      content = <WriteView />;
+      break;
     case "type":
-      return <TypeView />;
+      content = <TypeView />;
+      break;
     case "num":
-      return <NumbersView />;
+      content = <NumbersView />;
+      break;
     case "code":
-      return <CodeView />;
+      content = <CodeView />;
+      break;
     case "build":
-      return <BuildView />;
+      content = <BuildView />;
+      break;
     case "speak":
-      return <SpeakView />;
+      content = <SpeakView />;
+      break;
     case "dict":
-      return <DictationView />;
+      content = <DictationView />;
+      break;
     case "find":
-      return <FindView />;
+      content = <FindView />;
+      break;
     case "cards":
-      return <CardsView />;
+      content = <CardsView />;
+      break;
     case "spell":
-      return <SpellView />;
+      content = <SpellView />;
+      break;
     case "quiz":
-      return <QuizView />;
+      content = <QuizView />;
+      break;
     case "review":
-      return <ReviewView />;
+      content = <ReviewView />;
+      break;
     case "phonic":
-      return <PhonicView />;
+      content = <PhonicView />;
+      break;
     case "read":
-      return <ReadView />;
+      content = <ReadView />;
+      break;
     case "grammar":
-      return <GrammarView />;
+      content = <GrammarView />;
+      break;
     case "exam":
-      return <ExamView />;
+      content = <ExamView />;
+      break;
     case "dialogue":
-      return <DialogueView />;
+      content = <DialogueView />;
+      break;
     case "verbs":
-      return <VerbsView />;
+      content = <VerbsView />;
+      break;
     case "placement":
-      return <PlacementView />;
+      content = <PlacementView />;
+      break;
     case "tutor":
-      return <AiTutorView />;
+      content = <AiTutorView />;
+      break;
     case "match":
-      return <MatchGameView />;
+      content = <MatchGameView />;
+      break;
     default:
-      return <CourseView />;
+      content = <CourseView />;
   }
+
+  return (
+    <ViewErrorBoundary viewKey={view} onReset={() => goTo("course")}>
+      {content}
+    </ViewErrorBoundary>
+  );
 }
 
 export function App() {

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   CheckCircle2,
   ChevronLeft,
@@ -9,7 +9,8 @@ import {
   Undo2,
   Volume2,
 } from "lucide-react";
-import { SETS, type SetItem } from "../../data";
+import { CategoryBar } from "../../components/CategoryBar";
+import { SETS, VOCAB, type SetItem } from "../../data";
 import { useApp } from "../../hooks/useAppContext";
 import { loadLocalInk } from "../../lib/db";
 
@@ -38,7 +39,7 @@ function getItemHint(item: SetItem): string {
 }
 
 export function WriteView() {
-  const { writeSet, setWriteSet, progress, speak, saveWritten, record } = useApp();
+  const { writeSet, setWriteSet, cat, progress, speak, saveWritten, record } = useApp();
   const [idx, setIdx] = useState(0);
   const [style, setStyle] = useState<"print" | "cursive">("print");
   const [customText, setCustomText] = useState("Hello");
@@ -54,8 +55,25 @@ export function WriteView() {
   const drawingRef = useRef<Stroke | null>(null);
 
   const isCustom = writeSet === "custom";
-  const currentSet = SETS[writeSet] ?? SETS.upper;
-  const currentItem = isCustom ? customText || "A" : currentSet.items[idx % currentSet.items.length];
+  const isWordByCat = writeSet === "word";
+  const activeItems = useMemo<SetItem[]>(() => {
+    if (isWordByCat) {
+      const vocabItems = VOCAB[cat]?.items ?? VOCAB.greet?.items ?? [];
+      if (vocabItems.length > 0) {
+        return vocabItems.map((w) => ({ t: w.en, h: w.lo }));
+      }
+    }
+    const setItems = SETS[writeSet]?.items;
+    if (setItems && setItems.length > 0) return setItems;
+    return SETS.upper.items;
+  }, [isWordByCat, cat, writeSet]);
+
+  useEffect(() => {
+    setIdx(0);
+  }, [writeSet, cat]);
+
+  const safeIdx = activeItems.length > 0 ? idx % activeItems.length : 0;
+  const currentItem: SetItem = isCustom ? customText || "A" : activeItems[safeIdx] ?? "A";
   const word = getItemText(currentItem);
   const hint = getItemHint(currentItem);
 
@@ -263,19 +281,21 @@ export function WriteView() {
     <div className="flex flex-col gap-3.5">
       {/* Set Selector */}
       <div className="flex flex-wrap gap-1.5">
-        {Object.entries(SETS).map(([k, s]) => (
-          <button
-            key={k}
-            className="chip"
-            aria-pressed={writeSet === k}
-            onClick={() => {
-              setWriteSet(k);
-              setIdx(0);
-            }}
-          >
-            {s.label}
-          </button>
-        ))}
+        {Object.entries(SETS)
+          .filter(([k]) => k !== "custom")
+          .map(([k, s]) => (
+            <button
+              key={k}
+              className="chip"
+              aria-pressed={writeSet === k}
+              onClick={() => {
+                setWriteSet(k);
+                setIdx(0);
+              }}
+            >
+              {s.label}
+            </button>
+          ))}
         <button
           className="chip"
           aria-pressed={isCustom}
@@ -284,6 +304,9 @@ export function WriteView() {
           ພິມຄຳເອງ
         </button>
       </div>
+
+      {/* Vocabulary Category Bar when "ຄຳສັບຕາມໝວດ" is selected */}
+      {isWordByCat && <CategoryBar />}
 
       {/* Style & Custom Input */}
       <div className="flex flex-wrap items-center gap-2">
@@ -316,8 +339,8 @@ export function WriteView() {
       <div className="card flex items-center gap-3 p-3.5">
         <button
           className="btn"
-          disabled={isCustom}
-          onClick={() => setIdx((i) => (i - 1 + currentSet.items.length) % currentSet.items.length)}
+          disabled={isCustom || activeItems.length <= 1}
+          onClick={() => setIdx((i) => (i - 1 + activeItems.length) % activeItems.length)}
         >
           <ChevronLeft className="h-4 w-4" />
           ກ່ອນ
@@ -337,13 +360,13 @@ export function WriteView() {
         </button>
         {!isCustom && (
           <span className="hidden text-xs text-[var(--muted)] tabular-nums sm:inline">
-            {(idx % currentSet.items.length) + 1} / {currentSet.items.length}
+            {safeIdx + 1} / {activeItems.length}
           </span>
         )}
         <button
           className="btn"
-          disabled={isCustom}
-          onClick={() => setIdx((i) => (i + 1) % currentSet.items.length)}
+          disabled={isCustom || activeItems.length <= 1}
+          onClick={() => setIdx((i) => (i + 1) % activeItems.length)}
         >
           ຕໍ່ໄປ
           <ChevronRight className="h-4 w-4" />
