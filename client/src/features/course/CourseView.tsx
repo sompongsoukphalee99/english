@@ -182,10 +182,10 @@ export function CourseView() {
               <polygon points="48,45 44,50 52,50" fill="#FF9F0A" />
             </svg>
             <div>
-              <h2 className="text-xl font-extrabold tracking-tight text-[#0F2A5F] dark:text-white sm:text-2xl">
+              <h2 className="text-xl font-extrabold tracking-tight text-[var(--hero-title)] sm:text-2xl">
                 English Learning
               </h2>
-              <p className="m-0 text-xs font-medium text-[#3B5998] dark:text-[#93C5FD] sm:text-sm">
+              <p className="m-0 text-xs font-medium text-[var(--hero-sub)] sm:text-sm">
                 ຮຽນ • ຝຶກ • ພັດທະນາ (Learn • Practice • Improve)
               </p>
             </div>
