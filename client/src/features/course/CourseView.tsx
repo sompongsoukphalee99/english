@@ -17,6 +17,7 @@ import {
   Pencil,
   Play,
   Printer,
+  Eye,
   Trophy,
   Upload,
 } from "lucide-react";
@@ -47,6 +48,7 @@ export function CourseView() {
   const [backupText, setBackupText] = useState("");
   const [backupMsg, setBackupMsg] = useState("");
   const [nameInput, setNameInput] = useState(progress.name ?? "");
+  const [previewCert, setPreviewCert] = useState(false);
 
   const levelStates = useMemo(() => {
     const states: {
@@ -644,50 +646,113 @@ export function CourseView() {
       {/* Tab 3: Stats, Certificate & Activity Log */}
       {section === "stats" && (
         <div className="flex flex-col gap-3.5">
-          {/* Certificate */}
-          {allCompleted ? (
-            <div className="printable-cert card flex flex-col items-center gap-2 border-2 border-[var(--accent)] p-6 text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[var(--accent)] text-[var(--accent)]">
-                <Award className="h-7 w-7" />
-              </div>
-              <div className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)]">
-                ໃບປະກາດຈົບຫຼັກສູດ (Pre-A1 → B2)
-              </div>
-              {progress.name ? (
-                <div className="font-print text-2xl font-bold text-[var(--accent)]">
-                  {progress.name}
-                </div>
-              ) : (
-                <div className="no-print flex gap-2">
-                  <input
-                    className="input-field text-center"
-                    placeholder="ພິມຊື່ຂອງເຈົ້າ"
-                    maxLength={40}
-                    value={nameInput}
-                    onChange={(e) => setNameInput(e.target.value)}
-                  />
-                  <button className="btn btn-primary" onClick={() => setCertName(nameInput)}>
-                    ບັນທຶກ
-                  </button>
+          {/* Certificate (Official or Preview Mode) */}
+          {allCompleted || previewCert ? (
+            <div className="printable-cert relative overflow-hidden rounded-lg border-4 border-double border-[var(--accent)] bg-[var(--paper)] p-6 text-center shadow-md sm:p-10">
+              {!allCompleted && (
+                <div className="no-print absolute right-3 top-3 rounded bg-[var(--mid-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--mid)]">
+                  ໂໝດຕົວຢ່າງ (PREVIEW)
                 </div>
               )}
-              <div className="text-sm">
-                ໄດ້ຮຽນຈົບ <strong>ຫຼັກສູດພາສາອັງກິດຄົບວົງຈອນ</strong> ທັງ {COURSE.length} ລະດັບ
+
+              {/* Subtle Decorative Corners */}
+              <div className="pointer-events-none absolute inset-2.5 rounded border border-[#D4AF37]/45" />
+
+              <div className="relative flex flex-col items-center gap-3">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#D4AF37] bg-[var(--accent-soft)] text-[var(--accent)] shadow-sm">
+                  <Award className="h-8 w-8" />
+                </div>
+
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#B8860B] dark:text-[#FBBF24]">
+                    Certificate of Completion
+                  </div>
+                  <h2 className="mt-0.5 text-xl font-extrabold tracking-tight text-[var(--fg)] sm:text-2xl">
+                    ໃບປະກາດຈົບຫຼັກສູດພາສາອັງກິດ
+                  </h2>
+                </div>
+
+                <div className="text-xs text-[var(--muted)]">ຂໍມອບໃບປະກາດສະບັບນີ້ໃຫ້ແກ່ / This certifies that</div>
+
+                {allCompleted && !progress.name ? (
+                  <div className="no-print flex gap-2">
+                    <input
+                      className="input-field text-center"
+                      placeholder="ພິມຊື່ຂອງເຈົ້າ"
+                      maxLength={40}
+                      value={nameInput}
+                      onChange={(e) => setNameInput(e.target.value)}
+                    />
+                    <button className="btn btn-primary" onClick={() => setCertName(nameInput)}>
+                      ບັນທຶກ
+                    </button>
+                  </div>
+                ) : (
+                  <div className="border-b-2 border-[#D4AF37]/60 px-6 pb-1 font-cursive text-3xl font-bold text-[var(--accent)] sm:text-4xl">
+                    {progress.name || user?.displayName || "Sompong Soukphalee"}
+                  </div>
+                )}
+
+                <p className="m-0 max-w-lg text-sm leading-relaxed text-[var(--fg)]">
+                  ໄດ້ສຳເລັດການຮຽນ <strong>ຫຼັກສູດພາສາອັງກິດຄົບວົງຈອນ (Pre-A1 → B2)</strong> ຄົບທັງ{" "}
+                  <strong>{COURSE.length} ລະດັບ ({stats.total} ບົດຮຽນ)</strong> ແລະ ສອບຜ່ານທຸກລະດັບຢ່າງສົມບູນ.
+                </p>
+
+                <div className="mt-2 flex flex-wrap items-center justify-center gap-4 text-xs text-[var(--muted)]">
+                  <span className="rounded bg-[var(--accent-soft)] px-2.5 py-1 font-bold text-[var(--accent)]">
+                    CEFR Level: Pre-A1 → B2
+                  </span>
+                  <span className="tabular-nums">
+                    ວັນທີອອກໃຫ້: {new Date().toLocaleDateString("en-GB")}
+                  </span>
+                  <span className="tabular-nums">
+                    ຄຳສັບທັງໝົດ: {totalWordsCount} ຄຳ
+                  </span>
+                </div>
+
+                <div className="mt-4 flex w-full max-w-md items-end justify-between border-t border-[var(--edge)] pt-4 text-xs">
+                  <div className="text-left">
+                    <div className="font-cursive text-lg font-bold text-[var(--accent)]">Teacher Leo</div>
+                    <div className="text-[11px] text-[var(--muted)]">Lao English Trainer</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold text-[var(--fg)]">english.tede.la</div>
+                    <div className="text-[11px] text-[var(--muted)]">Verified Digital Certificate</div>
+                  </div>
+                </div>
+
+                <div className="no-print mt-3 flex flex-wrap justify-center gap-2">
+                  {allCompleted ? (
+                    <button
+                      className="btn btn-primary text-xs"
+                      onClick={() => window.print()}
+                    >
+                      <Printer className="h-3.5 w-3.5" />
+                      ພິມ / ບັນທຶກເປັນ PDF
+                    </button>
+                  ) : (
+                    <button
+                      className="btn text-xs"
+                      onClick={() => setPreviewCert(false)}
+                    >
+                      ປິດໂໝດຕົວຢ່າງ
+                    </button>
+                  )}
+                </div>
               </div>
-              <button
-                className="no-print btn btn-primary mt-2 text-xs"
-                onClick={() => window.print()}
-              >
-                <Printer className="h-3.5 w-3.5" />
-                ພິມ / ບັນທຶກເປັນ PDF
-              </button>
             </div>
           ) : (
-            <div className="card flex items-center gap-3 p-4">
-              <Award className="h-5 w-5 shrink-0 text-[var(--muted)]" />
-              <div className="text-xs text-[var(--muted)]">
-                <strong className="text-[var(--fg)]">ໃບປະກາດ (ຍັງບໍ່ທັນໄດ້ຮັບ)</strong> — ຕ້ອງຜ່ານທຸກບົດ ({stats.done}/{stats.total}) ແລະ ສອບຜ່ານຄົບ {COURSE.length} ລະດັບ ({stats.examsPassed}/{COURSE.length})
+            <div className="card flex flex-wrap items-center justify-between gap-3 p-4">
+              <div className="flex items-center gap-3">
+                <Award className="h-5 w-5 shrink-0 text-[var(--muted)]" />
+                <div className="text-xs text-[var(--muted)]">
+                  <strong className="text-[var(--fg)]">ໃບປະກາດ (ຍັງບໍ່ທັນໄດ້ຮັບ)</strong> — ຕ້ອງຜ່ານທຸກບົດ ({stats.done}/{stats.total}) ແລະ ສອບຜ່ານຄົບ {COURSE.length} ລະດັບ ({stats.examsPassed}/{COURSE.length})
+                </div>
               </div>
+              <button className="btn text-xs" onClick={() => setPreviewCert(true)}>
+                <Eye className="h-3.5 w-3.5 text-[var(--accent)]" />
+                ເບິ່ງຕົວຢ່າງໃບປະກາດ
+              </button>
             </div>
           )}
 
