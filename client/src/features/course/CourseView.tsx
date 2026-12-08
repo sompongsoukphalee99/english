@@ -163,32 +163,13 @@ export function CourseView() {
       {/* Vibrant Sky-Blue Owl Hero Banner + Circular Progress Ring Card */}
       <div className="hero-sky relative overflow-hidden rounded-lg p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <svg viewBox="0 0 96 96" className="h-16 w-16 shrink-0 drop-shadow-sm sm:h-20 sm:w-20" aria-hidden="true">
-              <ellipse cx="48" cy="64" rx="26" ry="22" fill="#1668E8" />
-              <ellipse cx="48" cy="68" rx="15" ry="13" fill="#E0EEFF" />
-              <circle cx="48" cy="40" r="22" fill="#2563EB" />
-              <polygon points="29,28 24,16 37,22" fill="#1D4ED8" />
-              <polygon points="67,28 72,16 59,22" fill="#1D4ED8" />
-              <polygon points="48,9 24,18 48,26 72,18" fill="#1D1D1F" />
-              <rect x="37" y="19" width="22" height="5" rx="2" fill="#1D1D1F" />
-              <line x1="70" y1="19" x2="73" y2="30" stroke="#FF9F0A" strokeWidth="2.5" strokeLinecap="round" />
-              <circle cx="73" cy="31" r="2.5" fill="#FF9F0A" />
-              <circle cx="39" cy="40" r="7.5" fill="#FFF" stroke="#1D1D1F" strokeWidth="2.2" />
-              <circle cx="57" cy="40" r="7.5" fill="#FFF" stroke="#1D1D1F" strokeWidth="2.2" />
-              <line x1="46.5" y1="40" x2="49.5" y2="40" stroke="#1D1D1F" strokeWidth="2.2" />
-              <circle cx="40" cy="40" r="3" fill="#1D1D1F" />
-              <circle cx="58" cy="40" r="3" fill="#1D1D1F" />
-              <polygon points="48,45 44,50 52,50" fill="#FF9F0A" />
-            </svg>
-            <div>
-              <h2 className="text-xl font-extrabold tracking-tight text-[var(--hero-title)] sm:text-2xl">
-                English Learning
-              </h2>
-              <p className="m-0 text-xs font-medium text-[var(--hero-sub)] sm:text-sm">
-                ຮຽນ • ຝຶກ • ພັດທະນາ (Learn • Practice • Improve)
-              </p>
-            </div>
+          <div>
+            <h2 className="text-xl font-extrabold tracking-tight text-[var(--hero-title)] sm:text-2xl">
+              English Learning
+            </h2>
+            <p className="m-0 text-xs font-medium text-[var(--hero-sub)] sm:text-sm">
+              ຮຽນ • ຝຶກ • ພັດທະນາ (Learn • Practice • Improve)
+            </p>
           </div>
           <button className="btn text-xs" onClick={() => goTo("placement")}>
             <Compass className="h-3.5 w-3.5 text-[var(--accent)]" />
