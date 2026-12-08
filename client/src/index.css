@@ -103,14 +103,10 @@ h1, h2, h3 {
 }
 
 .apple-sidebar {
-  background: linear-gradient(180deg, #1668e8 0%, #0e4ec2 65%, #0b3fa3 100%);
-  color: #ffffff;
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-:root[data-theme="dark"] .apple-sidebar {
-  background: linear-gradient(180deg, #11284e 0%, #0b1b38 100%);
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: var(--glass-heavy);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border-right: 1px solid var(--edge);
 }
 
 .hero-sky {
