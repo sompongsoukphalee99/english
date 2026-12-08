@@ -27,6 +27,7 @@ import {
   Search,
   Sparkles,
   SpellCheck,
+  Star,
   Sun,
   Trophy,
   User,
@@ -156,14 +157,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen w-full">
       {/* Desktop macOS / iPadOS Translucent Sidebar */}
       <aside className="apple-sidebar hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:sticky lg:top-0 lg:h-screen">
-        {/* Brand */}
+        {/* Brand with Owl Mascot */}
         <div className="flex items-center gap-2.5 px-4 pb-3 pt-4">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[var(--accent)] text-xs font-extrabold tracking-tight text-white shadow-sm">
-            EN
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/15 p-1 shadow-sm ring-1 ring-white/25">
+            <svg viewBox="0 0 64 64" className="h-8 w-8" aria-hidden="true">
+              <circle cx="32" cy="34" r="20" fill="#2563EB" />
+              <polygon points="18,22 14,12 25,18" fill="#1E40AF" />
+              <polygon points="46,22 50,12 39,18" fill="#1E40AF" />
+              <polygon points="32,7 14,15 32,22 50,15" fill="#1D1D1F" />
+              <circle cx="25" cy="34" r="6.5" fill="#FFF" stroke="#1D1D1F" strokeWidth="2" />
+              <circle cx="39" cy="34" r="6.5" fill="#FFF" stroke="#1D1D1F" strokeWidth="2" />
+              <circle cx="25.5" cy="34" r="2.6" fill="#1D1D1F" />
+              <circle cx="39.5" cy="34" r="2.6" fill="#1D1D1F" />
+              <polygon points="32,39 28.5,43.5 35.5,43.5" fill="#FF9F0A" />
+            </svg>
           </div>
           <div className="min-w-0">
-            <div className="truncate text-sm font-bold tracking-tight">ຝຶກພາສາອັງກິດ</div>
-            <div className="truncate text-[11px] text-[var(--muted)]">Pre-A1 → B2 · {totalWords} ຄຳ</div>
+            <div className="truncate text-sm font-bold tracking-tight text-white">ຝຶກພາສາອັງກິດ</div>
+            <div className="truncate text-[11px] text-white/75">Pre-A1 → B2 · {totalWords} ຄຳ</div>
           </div>
         </div>
 
@@ -171,7 +182,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="no-scrollbar flex-1 overflow-y-auto px-2.5 py-1">
           {NAV_GROUPS.map((group) => (
             <div key={group.id} className="mb-3.5">
-              <div className="mb-1 px-2.5 text-[11px] font-semibold tracking-wide text-[var(--muted)]">
+              <div className="mb-1 px-2.5 text-[11px] font-semibold tracking-wide text-white/60">
                 {group.label}
               </div>
               <div className="flex flex-col gap-0.5">
@@ -185,24 +196,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       aria-pressed={active}
                       className={`flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-[13px] font-medium transition-all active:scale-[0.98] ${
                         active
-                          ? "bg-[var(--accent)] text-white font-semibold shadow-sm"
-                          : "text-[var(--fg)] hover:bg-[var(--surface-2)]"
+                          ? "bg-white/22 text-white font-semibold shadow-sm ring-1 ring-white/20"
+                          : "text-white/85 hover:bg-white/12 hover:text-white"
                       }`}
                     >
                       <Icon
                         className={`h-4 w-4 shrink-0 ${
-                          active ? "text-white" : "text-[var(--muted)]"
+                          active ? "text-white" : "text-white/75"
                         }`}
                       />
                       <span className="flex-1 truncate">{item.label}</span>
                       {item.id === "review" && dueCount > 0 && (
-                        <span
-                          className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
-                            active
-                              ? "bg-white/25 text-white"
-                              : "bg-[var(--mid-soft)] text-[var(--mid)]"
-                          }`}
-                        >
+                        <span className="rounded-full bg-[#FF9F0A] px-1.5 py-0.5 text-[10px] font-bold text-white tabular-nums">
                           {dueCount}
                         </span>
                       )}
@@ -214,51 +219,57 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           ))}
         </div>
 
-        {/* Sidebar Footer: Player XP Level + Daily Streak + Sync */}
-        <div className="border-t border-[var(--edge)] p-3">
-          <div className="mb-1.5 flex items-center justify-between text-xs">
-            <span className="inline-flex items-center gap-1 font-bold text-[var(--accent)]">
-              <Trophy className="h-3.5 w-3.5" />
-              Lv.{rank.level} · {rank.title}
-            </span>
-            <span className="text-[11px] font-semibold text-[var(--muted)] tabular-nums">
-              {rank.xp} XP
-            </span>
+        {/* Sidebar Footer: Gold Star XP Level + Daily Streak + Sync */}
+        <div className="border-t border-white/15 bg-black/10 p-3">
+          <div className="mb-1.5 flex items-center gap-2">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FF9F0A] text-white shadow-sm">
+              <Star className="h-4 w-4 fill-white" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between text-xs text-white">
+                <span className="font-bold">Lv.{rank.level}</span>
+                <span className="text-[11px] font-semibold text-white/85 tabular-nums">
+                  {rank.xp} XP
+                </span>
+              </div>
+              <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/20">
+                <div
+                  className="h-full rounded-full bg-[#38BDF8] transition-all duration-300"
+                  style={{ width: `${Math.max(8, rank.pct)}%` }}
+                />
+              </div>
+            </div>
           </div>
-          <div className="mb-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-2)]">
-            <div
-              className="h-full rounded-full bg-[var(--accent)] transition-all duration-300"
-              style={{ width: `${rank.pct}%` }}
-            />
-          </div>
-          <div className="mb-2 flex items-center justify-between text-xs">
-            <span className="inline-flex items-center gap-1.5 font-medium">
+
+          <div className="mb-2 mt-2 flex items-center justify-between text-[11px] text-white/80">
+            <span className="inline-flex items-center gap-1 font-medium">
               {hitGoal ? (
-                <CheckCircle2 className="h-3.5 w-3.5 text-[var(--ok)]" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#4ADE80]" />
               ) : (
-                <Flame className="h-3.5 w-3.5 text-[var(--mid)]" />
+                <Flame className="h-3.5 w-3.5 text-[#FBBF24]" />
               )}
               <span className="tabular-nums">
                 ມື້ນີ້ {todayCount}/{DAILY_GOAL}
               </span>
             </span>
-            <span className="text-[var(--muted)] tabular-nums">{streak} ມື້</span>
+            <span className="tabular-nums">{streak} ມື້ຕິດກັນ</span>
           </div>
+
           <button
-            className="btn w-full justify-between px-3 py-1.5 text-xs"
+            className="flex w-full cursor-pointer items-center justify-between rounded-md border border-white/20 bg-white/12 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/20 active:scale-[0.98]"
             onClick={() => setAuthOpen(true)}
           >
             <span className="inline-flex items-center gap-1.5 truncate">
               {syncStatus === "offline" ? (
-                <CloudOff className="h-3.5 w-3.5 text-[var(--muted)]" />
+                <CloudOff className="h-3.5 w-3.5 text-white/70" />
               ) : user ? (
-                <Cloud className="h-3.5 w-3.5 text-[var(--ok)]" />
+                <Cloud className="h-3.5 w-3.5 text-[#4ADE80]" />
               ) : (
-                <User className="h-3.5 w-3.5 text-[var(--accent)]" />
+                <User className="h-3.5 w-3.5 text-white" />
               )}
               <span className="truncate">{user ? user.displayName : "Sync ບັນຊີ"}</span>
             </span>
-            <span className="text-[10px] text-[var(--muted)]">
+            <span className="text-[10px] text-white/75">
               {syncStatus === "synced" ? "Synced" : syncStatus === "offline" ? "Offline" : "Local"}
             </span>
           </button>

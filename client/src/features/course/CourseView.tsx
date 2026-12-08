@@ -1,20 +1,26 @@
 import { useMemo, useState } from "react";
 import {
   Award,
+  BookOpen,
   BookOpenCheck,
   Check,
   CheckCircle2,
+  ChevronRight,
   Circle,
   ClipboardCopy,
   Compass,
   Download,
   FileCheck2,
+  Headphones,
   Lock,
+  MessageCircle,
+  Pencil,
   Play,
   Printer,
+  Trophy,
   Upload,
 } from "lucide-react";
-import { COURSE } from "../../data";
+import { COURSE, getAllVocabWords } from "../../data";
 import { useApp } from "../../hooks/useAppContext";
 import {
   DAILY_GOAL,
@@ -115,6 +121,10 @@ export function CourseView() {
   const todayCount = progress.days[todayKey()] ?? 0;
   const streak = getStreakNow(progress);
   const allCompleted = levelStates.every((l) => l.completed);
+  const totalWordsCount = useMemo(() => getAllVocabWords().length, []);
+  const ringRadius = 32;
+  const ringCirc = 2 * Math.PI * ringRadius;
+  const ringOffset = ringCirc * (1 - stats.pct / 100);
 
   function handleExport() {
     const dump = JSON.stringify({ v: 2, t: Date.now(), prog: progress });
@@ -150,28 +160,103 @@ export function CourseView() {
 
   return (
     <div className="flex flex-col gap-3.5">
-      {/* Compact Hero Summary */}
-      <div className="card flex flex-wrap items-center justify-between gap-3 p-4">
-        <div className="flex min-w-[200px] flex-1 flex-col gap-1.5">
-          <div className="flex items-baseline gap-2.5">
-            <span className="text-2xl font-bold text-[var(--accent)] tabular-nums">
+      {/* Vibrant Sky-Blue Owl Hero Banner + Circular Progress Ring Card */}
+      <div className="hero-sky relative overflow-hidden rounded-lg p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <svg viewBox="0 0 96 96" className="h-16 w-16 shrink-0 drop-shadow-sm sm:h-20 sm:w-20" aria-hidden="true">
+              <ellipse cx="48" cy="64" rx="26" ry="22" fill="#1668E8" />
+              <ellipse cx="48" cy="68" rx="15" ry="13" fill="#E0EEFF" />
+              <circle cx="48" cy="40" r="22" fill="#2563EB" />
+              <polygon points="29,28 24,16 37,22" fill="#1D4ED8" />
+              <polygon points="67,28 72,16 59,22" fill="#1D4ED8" />
+              <polygon points="48,9 24,18 48,26 72,18" fill="#1D1D1F" />
+              <rect x="37" y="19" width="22" height="5" rx="2" fill="#1D1D1F" />
+              <line x1="70" y1="19" x2="73" y2="30" stroke="#FF9F0A" strokeWidth="2.5" strokeLinecap="round" />
+              <circle cx="73" cy="31" r="2.5" fill="#FF9F0A" />
+              <circle cx="39" cy="40" r="7.5" fill="#FFF" stroke="#1D1D1F" strokeWidth="2.2" />
+              <circle cx="57" cy="40" r="7.5" fill="#FFF" stroke="#1D1D1F" strokeWidth="2.2" />
+              <line x1="46.5" y1="40" x2="49.5" y2="40" stroke="#1D1D1F" strokeWidth="2.2" />
+              <circle cx="40" cy="40" r="3" fill="#1D1D1F" />
+              <circle cx="58" cy="40" r="3" fill="#1D1D1F" />
+              <polygon points="48,45 44,50 52,50" fill="#FF9F0A" />
+            </svg>
+            <div>
+              <h2 className="text-xl font-extrabold tracking-tight text-[#0F2A5F] dark:text-white sm:text-2xl">
+                English Learning
+              </h2>
+              <p className="m-0 text-xs font-medium text-[#3B5998] dark:text-[#93C5FD] sm:text-sm">
+                ຮຽນ • ຝຶກ • ພັດທະນາ (Learn • Practice • Improve)
+              </p>
+            </div>
+          </div>
+          <button className="btn text-xs" onClick={() => goTo("placement")}>
+            <Compass className="h-3.5 w-3.5 text-[var(--accent)]" />
+            ວັດລະດັບ CEFR
+          </button>
+        </div>
+
+        {/* Circular Progress Ring Card */}
+        <div className="card mt-4 flex flex-wrap items-center gap-4 p-4">
+          <div className="relative flex h-20 w-20 shrink-0 items-center justify-center">
+            <svg className="h-20 w-20 -rotate-90" viewBox="0 0 80 80">
+              <circle
+                cx="40"
+                cy="40"
+                r={ringRadius}
+                fill="none"
+                stroke="var(--surface-2)"
+                strokeWidth="7"
+              />
+              <circle
+                cx="40"
+                cy="40"
+                r={ringRadius}
+                fill="none"
+                stroke="url(#progGrad)"
+                strokeWidth="7"
+                strokeLinecap="round"
+                strokeDasharray={ringCirc}
+                strokeDashoffset={ringOffset}
+                className="transition-all duration-500"
+              />
+              <defs>
+                <linearGradient id="progGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#1668E8" />
+                  <stop offset="100%" stopColor="#22C55E" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span className="absolute text-base font-extrabold text-[var(--fg)] tabular-nums">
               {stats.pct}%
             </span>
-            <span className="text-xs font-medium text-[var(--muted)] tabular-nums">
-              ຜ່ານ {stats.done}/{stats.total} ບົດ · ສອບຜ່ານ {stats.examsPassed}/{COURSE.length} ລະດັບ
-            </span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--surface-2)]">
-            <div
-              className="h-full rounded-full bg-[var(--accent)] transition-all duration-300"
-              style={{ width: `${stats.pct}%` }}
-            />
+
+          <div className="min-w-[180px] flex-1">
+            <div className="text-base font-bold">Pre-A1 → B2</div>
+            <div className="mt-0.5 text-xs text-[var(--muted)] tabular-nums">
+              {totalWordsCount} ຄຳສັບ · ຜ່ານແລ້ວ {stats.done}/{stats.total} ບົດ · ສອບຜ່ານ {stats.examsPassed}/{COURSE.length} ລະດັບ
+            </div>
+            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--surface-2)]">
+              <div
+                className="h-full rounded-full bg-[var(--accent)] transition-all duration-300"
+                style={{ width: `${Math.max(3, stats.pct)}%` }}
+              />
+            </div>
           </div>
+
+          <button
+            className="btn btn-primary px-4 py-2.5 text-sm"
+            onClick={() => {
+              setSelectedLevel(activeLevelIdx);
+              setSection("path");
+            }}
+          >
+            <Play className="h-4 w-4 fill-current" />
+            ຮຽນຕໍ່ເລີຍ
+            <ChevronRight className="h-4 w-4" />
+          </button>
         </div>
-        <button className="btn btn-primary text-xs" onClick={() => goTo("placement")}>
-          <Compass className="h-3.5 w-3.5" />
-          ວັດລະດັບ CEFR
-        </button>
       </div>
 
       {/* Apple Segmented Control — eliminates vertical page bloat */}
@@ -212,25 +297,33 @@ export function CourseView() {
       {/* Tab 1: Learning Path (Single-Level Focus) */}
       {section === "path" && currentLevel && currentState && (
         <div className="flex flex-col gap-3">
-          {/* 1-Row Horizontal Level Picker */}
-          <div className="pill-strip">
+          {/* 2-Line Horizontal Level Picker (Level 1 / A1 ... Level 10 / B2) */}
+          <div className="pill-strip card p-1.5">
             {COURSE.map((_, i) => {
               const st = levelStates[i];
               const isSelected = i === currentLi;
               return (
                 <button
                   key={i}
-                  className="chip"
-                  aria-pressed={isSelected}
                   onClick={() => setSelectedLevel(i)}
+                  aria-pressed={isSelected}
+                  className={`flex shrink-0 cursor-pointer flex-col items-center rounded-md px-3.5 py-1.5 text-center transition-all active:scale-95 ${
+                    isSelected
+                      ? "bg-[var(--accent)] text-white shadow-sm"
+                      : "text-[var(--fg)] hover:bg-[var(--surface-2)]"
+                  }`}
                 >
-                  {!st.unlocked ? (
-                    <Lock className="h-3 w-3 opacity-70" />
-                  ) : st.completed ? (
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                  ) : null}
-                  <span>ລະດັບ {i + 1}</span>
-                  <span className="text-[10px] opacity-75">{cefrTag(i)}</span>
+                  <span className="flex items-center gap-1 text-xs font-bold whitespace-nowrap">
+                    {!st.unlocked ? (
+                      <Lock className="h-3 w-3 opacity-70" />
+                    ) : st.completed ? (
+                      <CheckCircle2 className={`h-3 w-3 ${isSelected ? "text-white" : "text-[var(--ok)]"}`} />
+                    ) : null}
+                    ລະດັບ {i + 1}
+                  </span>
+                  <span className={`text-[10px] font-semibold ${isSelected ? "text-white/85" : "text-[var(--muted)]"}`}>
+                    {cefrTag(i)}
+                  </span>
                 </button>
               );
             })}
@@ -703,6 +796,55 @@ export function CourseView() {
           {backupMsg && <div className="text-xs text-[var(--accent)]">{backupMsg}</div>}
         </div>
       )}
+
+      {/* 5-Tile Quick-Skill Dock (Vocabulary, Listening, Speaking, Grammar, Quiz) */}
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+        <button
+          className="card flex cursor-pointer flex-col items-center gap-1.5 p-3.5 text-center transition-all hover:border-[var(--accent)] active:scale-95"
+          onClick={() => goTo("cards")}
+        >
+          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-blue-500/12 text-blue-600 dark:text-blue-400">
+            <BookOpen className="h-5 w-5" />
+          </div>
+          <span className="text-xs font-bold">ຄຳສັບ</span>
+        </button>
+        <button
+          className="card flex cursor-pointer flex-col items-center gap-1.5 p-3.5 text-center transition-all hover:border-[var(--accent)] active:scale-95"
+          onClick={() => goTo("dict")}
+        >
+          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-indigo-500/12 text-indigo-600 dark:text-indigo-400">
+            <Headphones className="h-5 w-5" />
+          </div>
+          <span className="text-xs font-bold">ຟັງ</span>
+        </button>
+        <button
+          className="card flex cursor-pointer flex-col items-center gap-1.5 p-3.5 text-center transition-all hover:border-[var(--accent)] active:scale-95"
+          onClick={() => goTo("dialogue")}
+        >
+          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-emerald-500/12 text-emerald-600 dark:text-emerald-400">
+            <MessageCircle className="h-5 w-5" />
+          </div>
+          <span className="text-xs font-bold">ເວົ້າ & ສົນທະນາ</span>
+        </button>
+        <button
+          className="card flex cursor-pointer flex-col items-center gap-1.5 p-3.5 text-center transition-all hover:border-[var(--accent)] active:scale-95"
+          onClick={() => goTo("grammar")}
+        >
+          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-amber-500/12 text-amber-600 dark:text-amber-400">
+            <Pencil className="h-5 w-5" />
+          </div>
+          <span className="text-xs font-bold">ໄວຍາກອນ</span>
+        </button>
+        <button
+          className="card col-span-2 flex cursor-pointer flex-col items-center gap-1.5 p-3.5 text-center transition-all hover:border-[var(--accent)] active:scale-95 sm:col-span-1"
+          onClick={() => goTo("quiz")}
+        >
+          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-violet-500/12 text-violet-600 dark:text-violet-400">
+            <Trophy className="h-5 w-5" />
+          </div>
+          <span className="text-xs font-bold">ທົດສອບ</span>
+        </button>
+      </div>
     </div>
   );
 }
