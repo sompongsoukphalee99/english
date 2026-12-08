@@ -1,0 +1,816 @@
+{
+  "VOWELS": [
+    {
+      "v": "a",
+      "s": {
+        "w": "cat",
+        "ipa": "/æ/",
+        "lo": "ແອະ"
+      },
+      "l": {
+        "w": "cake",
+        "ipa": "/eɪ/",
+        "lo": "ເອ"
+      }
+    },
+    {
+      "v": "e",
+      "s": {
+        "w": "bed",
+        "ipa": "/e/",
+        "lo": "ແອັ"
+      },
+      "l": {
+        "w": "he",
+        "ipa": "/iː/",
+        "lo": "ອີ"
+      }
+    },
+    {
+      "v": "i",
+      "s": {
+        "w": "sit",
+        "ipa": "/ɪ/",
+        "lo": "ອິ"
+      },
+      "l": {
+        "w": "bike",
+        "ipa": "/aɪ/",
+        "lo": "ໄອ"
+      }
+    },
+    {
+      "v": "o",
+      "s": {
+        "w": "hot",
+        "ipa": "/ɒ/",
+        "lo": "ອໍ"
+      },
+      "l": {
+        "w": "go",
+        "ipa": "/oʊ/",
+        "lo": "ໂອ"
+      }
+    },
+    {
+      "v": "u",
+      "s": {
+        "w": "cup",
+        "ipa": "/ʌ/",
+        "lo": "ອະ"
+      },
+      "l": {
+        "w": "cute",
+        "ipa": "/juː/",
+        "lo": "ຢູ"
+      }
+    }
+  ],
+  "CONS": [
+    [
+      "b",
+      "ບ",
+      "boy"
+    ],
+    [
+      "c",
+      "ຄ / ສ",
+      "cat"
+    ],
+    [
+      "d",
+      "ດ",
+      "dog"
+    ],
+    [
+      "f",
+      "ຟ",
+      "fish"
+    ],
+    [
+      "g",
+      "ກ",
+      "go"
+    ],
+    [
+      "h",
+      "ຮ",
+      "hat"
+    ],
+    [
+      "j",
+      "ຈ",
+      "jump"
+    ],
+    [
+      "k",
+      "ຄ",
+      "key"
+    ],
+    [
+      "l",
+      "ລ",
+      "leg"
+    ],
+    [
+      "m",
+      "ມ",
+      "map"
+    ],
+    [
+      "n",
+      "ນ",
+      "net"
+    ],
+    [
+      "p",
+      "ພ",
+      "pen"
+    ],
+    [
+      "q",
+      "ຄວ",
+      "queen"
+    ],
+    [
+      "r",
+      "ຣ",
+      "red"
+    ],
+    [
+      "s",
+      "ສ",
+      "sun"
+    ],
+    [
+      "t",
+      "ທ",
+      "top"
+    ],
+    [
+      "v",
+      "ວ",
+      "van"
+    ],
+    [
+      "w",
+      "ວ",
+      "wet"
+    ],
+    [
+      "x",
+      "ກສ",
+      "box"
+    ],
+    [
+      "y",
+      "ຢ",
+      "yes"
+    ],
+    [
+      "z",
+      "ຊ",
+      "zoo"
+    ]
+  ],
+  "CLUSTER": [
+    [
+      "bl",
+      "black"
+    ],
+    [
+      "br",
+      "bread"
+    ],
+    [
+      "cl",
+      "clean"
+    ],
+    [
+      "cr",
+      "cry"
+    ],
+    [
+      "dr",
+      "drink"
+    ],
+    [
+      "fl",
+      "flower"
+    ],
+    [
+      "fr",
+      "friend"
+    ],
+    [
+      "gl",
+      "glass"
+    ],
+    [
+      "gr",
+      "green"
+    ],
+    [
+      "pl",
+      "play"
+    ],
+    [
+      "pr",
+      "price"
+    ],
+    [
+      "sl",
+      "sleep"
+    ],
+    [
+      "sm",
+      "small"
+    ],
+    [
+      "sn",
+      "snake"
+    ],
+    [
+      "sp",
+      "speak"
+    ],
+    [
+      "st",
+      "stop"
+    ],
+    [
+      "sw",
+      "sweet"
+    ],
+    [
+      "tr",
+      "train"
+    ],
+    [
+      "tw",
+      "twenty"
+    ],
+    [
+      "scr",
+      "scream"
+    ],
+    [
+      "str",
+      "street"
+    ],
+    [
+      "spl",
+      "split"
+    ]
+  ],
+  "EARPAIRS": [
+    [
+      "ship",
+      "sheep"
+    ],
+    [
+      "sit",
+      "seat"
+    ],
+    [
+      "full",
+      "fool"
+    ],
+    [
+      "hat",
+      "hot"
+    ],
+    [
+      "bed",
+      "bad"
+    ],
+    [
+      "cat",
+      "cut"
+    ],
+    [
+      "pen",
+      "pan"
+    ],
+    [
+      "live",
+      "leave"
+    ],
+    [
+      "fit",
+      "feet"
+    ],
+    [
+      "cap",
+      "cup"
+    ],
+    [
+      "rice",
+      "rise"
+    ],
+    [
+      "think",
+      "sink"
+    ],
+    [
+      "thin",
+      "tin"
+    ],
+    [
+      "very",
+      "berry"
+    ],
+    [
+      "light",
+      "right"
+    ],
+    [
+      "glass",
+      "grass"
+    ],
+    [
+      "walk",
+      "work"
+    ],
+    [
+      "man",
+      "men"
+    ],
+    [
+      "bag",
+      "back"
+    ],
+    [
+      "hit",
+      "heat"
+    ],
+    [
+      "coat",
+      "caught"
+    ],
+    [
+      "wine",
+      "vine"
+    ],
+    [
+      "three",
+      "tree"
+    ],
+    [
+      "cheap",
+      "jeep"
+    ]
+  ],
+  "BLENDS": {
+    "b": [
+      "bat",
+      "bed",
+      "bid",
+      "box",
+      "bug"
+    ],
+    "d": [
+      "dad",
+      "den",
+      "dig",
+      "dot",
+      "dug"
+    ],
+    "f": [
+      "fan",
+      "fed",
+      "fin",
+      "fox",
+      "fun"
+    ],
+    "g": [
+      "gap",
+      "get",
+      "gift",
+      "got",
+      "gum"
+    ],
+    "h": [
+      "hat",
+      "hen",
+      "hit",
+      "hot",
+      "hug"
+    ],
+    "l": [
+      "lap",
+      "leg",
+      "lip",
+      "log",
+      "luck"
+    ],
+    "m": [
+      "map",
+      "men",
+      "mix",
+      "mop",
+      "mug"
+    ],
+    "n": [
+      "nap",
+      "net",
+      "nip",
+      "nod",
+      "nut"
+    ],
+    "p": [
+      "pan",
+      "pen",
+      "pig",
+      "pot",
+      "pup"
+    ],
+    "r": [
+      "rat",
+      "red",
+      "rib",
+      "rod",
+      "run"
+    ],
+    "s": [
+      "sad",
+      "set",
+      "sit",
+      "sock",
+      "sun"
+    ],
+    "t": [
+      "tap",
+      "ten",
+      "tip",
+      "top",
+      "tub"
+    ]
+  },
+  "FAMILIES": [
+    {
+      "e": "-at",
+      "w": [
+        "cat",
+        "bat",
+        "hat",
+        "mat"
+      ]
+    },
+    {
+      "e": "-et",
+      "w": [
+        "net",
+        "pet",
+        "wet",
+        "get"
+      ]
+    },
+    {
+      "e": "-it",
+      "w": [
+        "sit",
+        "hit",
+        "fit",
+        "bit"
+      ]
+    },
+    {
+      "e": "-ot",
+      "w": [
+        "hot",
+        "pot",
+        "dot",
+        "not"
+      ]
+    },
+    {
+      "e": "-ut",
+      "w": [
+        "cut",
+        "nut",
+        "hut",
+        "but"
+      ]
+    },
+    {
+      "e": "-an",
+      "w": [
+        "can",
+        "man",
+        "pan",
+        "fan"
+      ]
+    },
+    {
+      "e": "-en",
+      "w": [
+        "hen",
+        "pen",
+        "ten",
+        "men"
+      ]
+    },
+    {
+      "e": "-ig",
+      "w": [
+        "big",
+        "pig",
+        "dig",
+        "fig"
+      ]
+    },
+    {
+      "e": "-op",
+      "w": [
+        "top",
+        "hop",
+        "mop",
+        "pop"
+      ]
+    },
+    {
+      "e": "-un",
+      "w": [
+        "sun",
+        "run",
+        "fun",
+        "bun"
+      ]
+    },
+    {
+      "e": "-ag",
+      "w": [
+        "bag",
+        "tag",
+        "rag",
+        "flag"
+      ]
+    },
+    {
+      "e": "-ed",
+      "w": [
+        "bed",
+        "red",
+        "fed",
+        "led"
+      ]
+    },
+    {
+      "e": "-in",
+      "w": [
+        "win",
+        "pin",
+        "thin",
+        "chin"
+      ]
+    },
+    {
+      "e": "-og",
+      "w": [
+        "dog",
+        "log",
+        "fog",
+        "jog"
+      ]
+    },
+    {
+      "e": "-ug",
+      "w": [
+        "bug",
+        "hug",
+        "mug",
+        "rug"
+      ]
+    },
+    {
+      "e": "-ap",
+      "w": [
+        "map",
+        "cap",
+        "nap",
+        "clap"
+      ]
+    },
+    {
+      "e": "-ip",
+      "w": [
+        "lip",
+        "trip",
+        "ship",
+        "chip"
+      ]
+    },
+    {
+      "e": "-ill",
+      "w": [
+        "hill",
+        "bill",
+        "fill",
+        "still"
+      ]
+    },
+    {
+      "e": "-all",
+      "w": [
+        "ball",
+        "call",
+        "fall",
+        "small"
+      ]
+    },
+    {
+      "e": "-ake",
+      "w": [
+        "cake",
+        "lake",
+        "make",
+        "snake"
+      ]
+    },
+    {
+      "e": "-ing",
+      "w": [
+        "king",
+        "sing",
+        "ring",
+        "thing"
+      ]
+    },
+    {
+      "e": "-ight",
+      "w": [
+        "light",
+        "night",
+        "right",
+        "bright"
+      ]
+    }
+  ],
+  "DIGRAPH": [
+    {
+      "k": "sh",
+      "w": "ship",
+      "lo": "ສຽງຄ້າຍ ຊ ລົມອອກປາກ"
+    },
+    {
+      "k": "ch",
+      "w": "chair",
+      "lo": "ສຽງຄ້າຍ ຈ"
+    },
+    {
+      "k": "th",
+      "w": "think",
+      "lo": "ລີ້ນແຕະແຂ້ວ ສຽງຄ້າຍ ທ"
+    },
+    {
+      "k": "th",
+      "w": "this",
+      "lo": "ແບບມີສຽງ ຄ້າຍ ດ"
+    },
+    {
+      "k": "ph",
+      "w": "phone",
+      "lo": "ອ່ານເປັນສຽງ f"
+    },
+    {
+      "k": "wh",
+      "w": "what",
+      "lo": "ອ່ານເປັນສຽງ w"
+    },
+    {
+      "k": "ck",
+      "w": "duck",
+      "lo": "ອ່ານເປັນສຽງ k"
+    },
+    {
+      "k": "ng",
+      "w": "king",
+      "lo": "ສຽງຄ້າຍ ງ ທ້າຍຄຳ"
+    },
+    {
+      "k": "kn",
+      "w": "know",
+      "lo": "k ບໍ່ອອກສຽງ"
+    },
+    {
+      "k": "wr",
+      "w": "write",
+      "lo": "w ບໍ່ອອກສຽງ"
+    }
+  ],
+  "TEAM": [
+    {
+      "k": "ai",
+      "w": "rain",
+      "lo": "ອ່ານ ເອ"
+    },
+    {
+      "k": "ay",
+      "w": "day",
+      "lo": "ອ່ານ ເອ"
+    },
+    {
+      "k": "ee",
+      "w": "see",
+      "lo": "ອ່ານ ອີ"
+    },
+    {
+      "k": "ea",
+      "w": "eat",
+      "lo": "ອ່ານ ອີ"
+    },
+    {
+      "k": "oa",
+      "w": "boat",
+      "lo": "ອ່ານ ໂອ"
+    },
+    {
+      "k": "ow",
+      "w": "snow",
+      "lo": "ອ່ານ ໂອ"
+    },
+    {
+      "k": "ow",
+      "w": "cow",
+      "lo": "ອ່ານ ເອົາ"
+    },
+    {
+      "k": "oo",
+      "w": "moon",
+      "lo": "ອ່ານ ອູ ຍາວ"
+    },
+    {
+      "k": "oo",
+      "w": "book",
+      "lo": "ອ່ານ ອຶ ສັ້ນ"
+    },
+    {
+      "k": "ou",
+      "w": "house",
+      "lo": "ອ່ານ ເອົາ"
+    },
+    {
+      "k": "oi",
+      "w": "coin",
+      "lo": "ອ່ານ ອອຍ"
+    },
+    {
+      "k": "ar",
+      "w": "car",
+      "lo": "ອ່ານ ອາ"
+    },
+    {
+      "k": "er",
+      "w": "her",
+      "lo": "ອ່ານ ເອີ"
+    },
+    {
+      "k": "or",
+      "w": "for",
+      "lo": "ອ່ານ ອໍ"
+    }
+  ],
+  "SILENT": [
+    {
+      "a": "hat",
+      "b": "hate"
+    },
+    {
+      "a": "cap",
+      "b": "cape"
+    },
+    {
+      "a": "kit",
+      "b": "kite"
+    },
+    {
+      "a": "not",
+      "b": "note"
+    },
+    {
+      "a": "tub",
+      "b": "tube"
+    },
+    {
+      "a": "cut",
+      "b": "cute"
+    },
+    {
+      "a": "pin",
+      "b": "pine"
+    },
+    {
+      "a": "rid",
+      "b": "ride"
+    },
+    {
+      "a": "hop",
+      "b": "hope"
+    },
+    {
+      "a": "man",
+      "b": "mane"
+    }
+  ]
+}

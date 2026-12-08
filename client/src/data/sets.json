@@ -1,0 +1,263 @@
+{
+  "upper": {
+    "label": "ຕົວໃຫຍ່ A–Z",
+    "items": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y",
+      "Z"
+    ]
+  },
+  "lower": {
+    "label": "ຕົວນ້ອຍ a–z",
+    "items": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h",
+      "i",
+      "j",
+      "k",
+      "l",
+      "m",
+      "n",
+      "o",
+      "p",
+      "q",
+      "r",
+      "s",
+      "t",
+      "u",
+      "v",
+      "w",
+      "x",
+      "y",
+      "z"
+    ]
+  },
+  "digit": {
+    "label": "ຕົວເລກ 0–9",
+    "items": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ]
+  },
+  "numword": {
+    "label": "ຄຳອ່ານຕົວເລກ",
+    "items": [
+      {
+        "t": "one",
+        "h": "1"
+      },
+      {
+        "t": "two",
+        "h": "2"
+      },
+      {
+        "t": "three",
+        "h": "3"
+      },
+      {
+        "t": "four",
+        "h": "4"
+      },
+      {
+        "t": "five",
+        "h": "5"
+      },
+      {
+        "t": "six",
+        "h": "6"
+      },
+      {
+        "t": "seven",
+        "h": "7"
+      },
+      {
+        "t": "eight",
+        "h": "8"
+      },
+      {
+        "t": "nine",
+        "h": "9"
+      },
+      {
+        "t": "ten",
+        "h": "10 · ສິບ"
+      },
+      {
+        "t": "eleven",
+        "h": "11"
+      },
+      {
+        "t": "twelve",
+        "h": "12 · ບໍ່ແມ່ນ twelf"
+      },
+      {
+        "t": "thirteen",
+        "h": "13"
+      },
+      {
+        "t": "fourteen",
+        "h": "14"
+      },
+      {
+        "t": "fifteen",
+        "h": "15 · ບໍ່ແມ່ນ fiveteen"
+      },
+      {
+        "t": "sixteen",
+        "h": "16"
+      },
+      {
+        "t": "seventeen",
+        "h": "17"
+      },
+      {
+        "t": "eighteen",
+        "h": "18 · ມີ t ໂຕດຽວ"
+      },
+      {
+        "t": "nineteen",
+        "h": "19"
+      },
+      {
+        "t": "twenty",
+        "h": "20 · ຊາວ"
+      },
+      {
+        "t": "twenty-one",
+        "h": "21 · ເຊື່ອມດ້ວຍຂີດ -"
+      },
+      {
+        "t": "twenty-five",
+        "h": "25"
+      },
+      {
+        "t": "thirty",
+        "h": "30"
+      },
+      {
+        "t": "forty",
+        "h": "40 · ບໍ່ແມ່ນ fourty"
+      },
+      {
+        "t": "fifty",
+        "h": "50"
+      },
+      {
+        "t": "sixty",
+        "h": "60"
+      },
+      {
+        "t": "seventy",
+        "h": "70"
+      },
+      {
+        "t": "eighty",
+        "h": "80"
+      },
+      {
+        "t": "ninety",
+        "h": "90"
+      },
+      {
+        "t": "ninety-nine",
+        "h": "99"
+      },
+      {
+        "t": "one hundred",
+        "h": "100 · ໜຶ່ງຮ້ອຍ"
+      },
+      {
+        "t": "two hundred",
+        "h": "200 · ບໍ່ຕື່ມ s"
+      },
+      {
+        "t": "five hundred",
+        "h": "500"
+      },
+      {
+        "t": "one thousand",
+        "h": "1,000 · ໜຶ່ງພັນ"
+      },
+      {
+        "t": "five thousand",
+        "h": "5,000"
+      },
+      {
+        "t": "ten thousand",
+        "h": "10,000 · ໜຶ່ງໝື່ນ"
+      },
+      {
+        "t": "fifty thousand",
+        "h": "50,000"
+      },
+      {
+        "t": "one hundred thousand",
+        "h": "100,000 · ໜຶ່ງແສນ"
+      },
+      {
+        "t": "five hundred thousand",
+        "h": "500,000"
+      },
+      {
+        "t": "one million",
+        "h": "1,000,000 · ໜຶ່ງລ້ານ"
+      }
+    ]
+  },
+  "word": {
+    "label": "ຄຳສັບຕາມໝວດ",
+    "items": []
+  },
+  "sentence": {
+    "label": "ປະໂຫຍກ",
+    "items": [
+      "I am happy.",
+      "How are you?",
+      "Nice to meet you.",
+      "See you tomorrow."
+    ]
+  },
+  "custom": {
+    "label": "ພິມເອງ",
+    "items": [
+      "hello"
+    ]
+  }
+}

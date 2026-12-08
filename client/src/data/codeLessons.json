@@ -1,0 +1,284 @@
+{
+  "js": {
+    "label": "JavaScript",
+    "items": [
+      {
+        "t": "ປະກາດຕົວປ່ຽນ",
+        "c": "let name = \"Sompong\";\nconst year = 2026;\nconsole.log(name, year);",
+        "x": [
+          "let = ຕົວປ່ຽນທີ່ປ່ຽນຄ່າໄດ້ພາຍຫຼັງ",
+          "const = ຄ່າຄົງທີ່ ປ່ຽນບໍ່ໄດ້ອີກ",
+          "console.log() = ພິມຄ່າອອກມາເບິ່ງ ໃຊ້ຕອນແກ້ບັກ"
+        ]
+      },
+      {
+        "t": "ເງື່ອນໄຂ if",
+        "c": "let score = 85;\nif (score >= 80) {\n  console.log(\"Pass\");\n} else {\n  console.log(\"Fail\");\n}",
+        "x": [
+          "if (ເງື່ອນໄຂ) { } = ຖ້າຈິງ ໃຫ້ເຮັດໃນວົງປີກກາ",
+          "else { } = ຖ້າບໍ່ຈິງ ໃຫ້ເຮັດອັນນີ້ແທນ",
+          ">= ແປວ່າ ຫຼາຍກວ່າ ຫຼື ເທົ່າກັບ"
+        ]
+      },
+      {
+        "t": "ວົງວຽນ for",
+        "c": "for (let i = 1; i <= 5; i++) {\n  console.log(\"Line \" + i);\n}",
+        "x": [
+          "let i = 1 = ເລີ່ມນັບຈາກ 1",
+          "i <= 5 = ເຮັດຊ້ຳຕາບໃດທີ່ i ຍັງບໍ່ເກີນ 5",
+          "i++ = ບວກ i ຂຶ້ນເທື່ອລະ 1 ທຸກຮອບ"
+        ]
+      },
+      {
+        "t": "ຟັງຊັນ",
+        "c": "function add(a, b) {\n  return a + b;\n}\n\nconsole.log(add(3, 4));",
+        "x": [
+          "function ຊື່(ພາຣາມິເຕີ) = ສ້າງຊຸດຄຳສັ່ງທີ່ເອີ້ນໃຊ້ຊ້ຳໄດ້",
+          "return = ສົ່ງຄ່າກັບຄືນໄປໃຫ້ຜູ້ເອີ້ນ",
+          "add(3, 4) = ເອີ້ນໃຊ້ ແລ້ວຈະໄດ້ 7"
+        ]
+      },
+      {
+        "t": "ອາເຣ ແລະ map",
+        "c": "const nums = [1, 2, 3, 4];\nconst doubled = nums.map(n => n * 2);\nconsole.log(doubled);",
+        "x": [
+          "[ ] = ອາເຣ ລາຍການຂໍ້ມູນຮຽງກັນ",
+          "map() = ແປງທຸກສະມາຊິກເປັນຄ່າໃໝ່",
+          "n => n * 2 = ຟັງຊັນສັ້ນ ຮັບ n ແລ້ວສົ່ງຄືນ n ຄູນ 2"
+        ]
+      },
+      {
+        "t": "ອັອບເຈັກ",
+        "c": "const user = {\n  name: \"Noy\",\n  age: 20,\n};\n\nconsole.log(user.name);",
+        "x": [
+          "{ } = ອັອບເຈັກ ເກັບຂໍ້ມູນເປັນຄູ່ ຊື່: ຄ່າ",
+          "user.name = ເອົາຄ່າໃນອັອບເຈັກອອກມາໃຊ້",
+          "ຢ່າລືມ , ຫຼັງແຕ່ລະຄູ່"
+        ]
+      }
+    ]
+  },
+  "py": {
+    "label": "Python",
+    "items": [
+      {
+        "t": "ພິມ ແລະ ຕົວປ່ຽນ",
+        "c": "name = \"Sompong\"\nage = 20\nprint(name, age)",
+        "x": [
+          "Python ບໍ່ຕ້ອງໃຊ້ let ຫຼື const",
+          "print() = ພິມອອກໜ້າຈໍ",
+          "ບໍ່ຕ້ອງໃສ່ ; ທ້າຍແຖວ"
+        ]
+      },
+      {
+        "t": "ເງື່ອນໄຂ if",
+        "c": "score = 85\nif score >= 80:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",
+        "x": [
+          "Python ໃຊ້ : ແທນວົງປີກກາ",
+          "ການຍໍ້ໜ້າ 4 ເຄາະ ແມ່ນສ່ວນໜຶ່ງຂອງໄວຍາກອນ ຜິດບໍ່ໄດ້",
+          "elif = ໃຊ້ເມື່ອມີຫຼາຍກວ່າສອງທາງເລືອກ"
+        ]
+      },
+      {
+        "t": "ວົງວຽນ for",
+        "c": "for i in range(1, 6):\n    print(\"Line\", i)",
+        "x": [
+          "range(1, 6) = ນັບແຕ່ 1 ຮອດ 5 (ບໍ່ລວມ 6)",
+          "for i in ... = ວົນເອົາແຕ່ລະຄ່າມາເກັບໃນ i",
+          "ແຖວໃນວົງວຽນຕ້ອງຍໍ້ໜ້າ"
+        ]
+      },
+      {
+        "t": "ຟັງຊັນ",
+        "c": "def add(a, b):\n    return a + b\n\nprint(add(3, 4))",
+        "x": [
+          "def = ຄຳສັ່ງສ້າງຟັງຊັນໃນ Python",
+          "return = ສົ່ງຄ່າກັບຄືນ",
+          "ເວັ້ນສອງແຖວກ່ອນໂຄ້ດຕໍ່ໄປ ແມ່ນຮູບແບບມາດຕະຖານ"
+        ]
+      },
+      {
+        "t": "ລາຍການ ແລະ ວົງວຽນ",
+        "c": "fruits = [\"mango\", \"banana\"]\nfor f in fruits:\n    print(f.upper())",
+        "x": [
+          "[ ] = list ລາຍການຂໍ້ມູນ",
+          "for f in fruits = ເອົາເທື່ອລະໂຕມາໃສ່ f",
+          ".upper() = ປ່ຽນເປັນຕົວພິມໃຫຍ່ທັງໝົດ"
+        ]
+      },
+      {
+        "t": "ຮັບຄ່າຈາກຜູ້ໃຊ້",
+        "c": "name = input(\"Your name: \")\nprint(\"Hello,\", name)",
+        "x": [
+          "input() = ລໍຮັບສິ່ງທີ່ຜູ້ໃຊ້ພິມເຂົ້າມາ",
+          "ຄ່າທີ່ໄດ້ຈາກ input ເປັນຂໍ້ຄວາມສະເໝີ",
+          "ຖ້າຢາກໄດ້ຕົວເລກຕ້ອງໃຊ້ int(input())"
+        ]
+      }
+    ]
+  },
+  "html": {
+    "label": "HTML",
+    "items": [
+      {
+        "t": "ໂຄງສ້າງພື້ນຖານ",
+        "c": "<!doctype html>\n<html>\n  <body>\n    <h1>Hello</h1>\n  </body>\n</html>",
+        "x": [
+          "<!doctype html> = ບອກວ່ານີ້ແມ່ນເອກະສານ HTML",
+          "ທຸກແທັກທີ່ເປີດ <x> ຕ້ອງປິດ </x>",
+          "<h1> = ຫົວເລື່ອງໃຫຍ່ສຸດ"
+        ]
+      },
+      {
+        "t": "ລິ້ງ ແລະ ຮູບ",
+        "c": "<a href=\"https://example.com\">Click here</a>\n<img src=\"cat.png\" alt=\"A cat\">",
+        "x": [
+          "<a href=\"...\"> = ລິ້ງໄປໜ້າອື່ນ",
+          "<img> = ບໍ່ຕ້ອງມີແທັກປິດ",
+          "alt = ຄຳອະທິບາຍຮູບ ສຳຄັນສຳລັບຜູ້ພິການທາງສາຍຕາ"
+        ]
+      },
+      {
+        "t": "ລາຍການ",
+        "c": "<ul>\n  <li>Rice</li>\n  <li>Fish</li>\n</ul>",
+        "x": [
+          "<ul> = ລາຍການແບບຈຸດ",
+          "<ol> = ລາຍການແບບຕົວເລກ",
+          "<li> = ແຕ່ລະລາຍການ"
+        ]
+      },
+      {
+        "t": "ຟອມ",
+        "c": "<form>\n  <input type=\"text\" name=\"user\">\n  <button>Send</button>\n</form>",
+        "x": [
+          "<form> = ກ່ອງຟອມສຳລັບຮັບຂໍ້ມູນ",
+          "type=\"text\" = ຊ່ອງພິມຂໍ້ຄວາມ",
+          "<button> = ປຸ່ມກົດສົ່ງ"
+        ]
+      }
+    ]
+  },
+  "css": {
+    "label": "CSS",
+    "items": [
+      {
+        "t": "ກົດພື້ນຖານ",
+        "c": "body {\n  background: #fff;\n  color: #222;\n}",
+        "x": [
+          "body { } = ເລືອກທັງໜ້າ ແລ້ວຕັ້ງຄ່າ",
+          "background = ສີພື້ນຫຼັງ",
+          "ທຸກແຖວລົງທ້າຍດ້ວຍ ;"
+        ]
+      },
+      {
+        "t": "ຄລາສ ແລະ ໄອດີ",
+        "c": ".card {\n  padding: 16px;\n  border-radius: 8px;\n}\n\n#title {\n  font-size: 24px;\n}",
+        "x": [
+          ". = ເລືອກຕາມຄລາສ ໃຊ້ຊ້ຳໄດ້ຫຼາຍບ່ອນ",
+          "# = ເລືອກຕາມໄອດີ ມີໄດ້ບ່ອນດຽວໃນໜ້າ",
+          "padding = ຊ່ອງວ່າງດ້ານໃນ"
+        ]
+      },
+      {
+        "t": "Flexbox",
+        "c": ".row {\n  display: flex;\n  gap: 12px;\n  align-items: center;\n}",
+        "x": [
+          "display: flex = ຈັດລູກໃຫ້ຮຽງເປັນແຖວ",
+          "gap = ໄລຍະຫ່າງລະຫວ່າງລູກແຕ່ລະອັນ",
+          "align-items: center = ຈັດໃຫ້ຢູ່ກາງແນວຕັ້ງ"
+        ]
+      }
+    ]
+  },
+  "sql": {
+    "label": "SQL",
+    "items": [
+      {
+        "t": "ເລືອກຂໍ້ມູນ",
+        "c": "SELECT name, age\nFROM users\nWHERE age > 18;",
+        "x": [
+          "SELECT = ເລືອກຖັນທີ່ຢາກໄດ້",
+          "FROM = ຈາກຕາຕະລາງໃດ",
+          "WHERE = ເງື່ອນໄຂການກັ່ນຕອງ"
+        ]
+      },
+      {
+        "t": "ເພີ່ມຂໍ້ມູນ",
+        "c": "INSERT INTO users (name, age)\nVALUES (\"Noy\", 20);",
+        "x": [
+          "INSERT INTO = ເພີ່ມແຖວໃໝ່",
+          "ວົງເລັບທຳອິດ = ຊື່ຖັນ",
+          "VALUES = ຄ່າທີ່ຈະໃສ່ ຮຽງຕາມລຳດັບຖັນ"
+        ]
+      },
+      {
+        "t": "ແກ້ໄຂ ແລະ ລຶບ",
+        "c": "UPDATE users\nSET age = 21\nWHERE name = \"Noy\";\n\nDELETE FROM users\nWHERE age < 10;",
+        "x": [
+          "UPDATE ... SET = ແກ້ຄ່າໃນແຖວທີ່ມີຢູ່",
+          "ຢ່າລືມ WHERE ບໍ່ດັ່ງນັ້ນຈະແກ້ທຸກແຖວ",
+          "DELETE FROM = ລຶບແຖວຕາມເງື່ອນໄຂ"
+        ]
+      }
+    ]
+  },
+  "go": {
+    "label": "Go",
+    "items": [
+      {
+        "t": "ພິມ ແລະ ຕົວປ່ຽນ",
+        "c": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tname := \"Sompong\"\n\tyear := 2026\n\tfmt.Println(name, year)\n}",
+        "x": [
+          "package main = ຈຸດເລີ່ມຕົ້ນຂອງໂປຣແກຣມ Go ທີ່ລັນໄດ້",
+          ":= = ປະກາດຕົວປ່ຽນແບບສັ້ນ ໂດຍ Go ຈະເດົາຊະນິດຂໍ້ມູນໃຫ້ເອງ",
+          "fmt.Println() = ພິມຂໍ້ຄວາມອອກໜ້າຈໍແລ້ວຂຶ້ນແຖວໃໝ່"
+        ]
+      },
+      {
+        "t": "ເງື່ອນໄຂ if",
+        "c": "score := 85\nif score >= 80 {\n\tfmt.Println(\"Pass\")\n} else {\n\tfmt.Println(\"Fail\")\n}",
+        "x": [
+          "if ໃນ Go ບໍ່ຕ້ອງໃສ່ວົງເລັບ () ອ້ອມເງື່ອນໄຂ",
+          "ວົງປີກກາ { ຕ້ອງຢູ່ແຖວດຽວກັບ if ແລະ else ສະເໝີ",
+          ">= ແປວ່າ ຫຼາຍກວ່າ ຫຼື ເທົ່າກັບ"
+        ]
+      },
+      {
+        "t": "ວົງວຽນ for",
+        "c": "for i := 1; i <= 5; i++ {\n\tfmt.Println(\"Line\", i)\n}",
+        "x": [
+          "Go ມີຄຳສັ່ງວົງວຽນພຽງຄຳດຽວຄື for",
+          "i := 1 = ເລີ່ມນັບຈາກ 1",
+          "i++ = ເພີ່ມຄ່າ i ຂຶ້ນເທື່ອລະ 1"
+        ]
+      },
+      {
+        "t": "ຟັງຊັນ",
+        "c": "func add(a int, b int) int {\n\treturn a + b\n}\n\nfunc main() {\n\tfmt.Println(add(3, 4))\n}",
+        "x": [
+          "func = ຄຳສັ່ງປະກາດຟັງຊັນໃນ Go",
+          "ລະບຸຊະນິດຂໍ້ມູນ (int) ໄວ້ຫຼັງຊື່ຕົວປ່ຽນ",
+          "int ທ້າຍຫົວຟັງຊັນ = ຊະນິດຄ່າທີ່ຈະ return ກັບຄືນ"
+        ]
+      },
+      {
+        "t": "Slice ແລະ range",
+        "c": "fruits := []string{\"mango\", \"banana\"}\nfor _, f := range fruits {\n\tfmt.Println(f)\n}",
+        "x": [
+          "[]string = Slice (ລາຍການຂໍ້ມູນທີ່ຂະຫຍາຍຂະໜາດໄດ້)",
+          "range = ວົນອ່ານທຸກສະມາຊິກໃນ Slice",
+          "_ = ຂ້າມຄ່າ index ທີ່ບໍ່ໄດ້ໃຊ້"
+        ]
+      },
+      {
+        "t": "Struct",
+        "c": "type User struct {\n\tName string\n\tAge  int\n}\n\nu := User{Name: \"Noy\", Age: 20}\nfmt.Println(u.Name)",
+        "x": [
+          "struct = ໂຄງສ້າງເກັບຂໍ້ມູນຫຼາຍຟິວລວມກັນ",
+          "ຕົວອັກສອນໃຫຍ່ຂຶ້ນໜ້າ (Name) = Export ໃຫ້ແພັກເກັດອື່ນໃຊ້ໄດ້",
+          "u.Name = ເຂົ້າເຖິງຄ່າໃນ struct"
+        ]
+      }
+    ]
+  }
+}

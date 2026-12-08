@@ -1,0 +1,913 @@
+[
+  {
+    "title": "ລະດັບ 1 · ຕົວອັກສອນ ແລະ ສຽງ",
+    "desc": "ຮູ້ຈັກ ແລະ ຂຽນຕົວອັກສອນໄດ້ ພ້ອມອ່ານອອກສຽງເປັນ",
+    "units": [
+      {
+        "id": "w-upper",
+        "t": "ຂຽນຕົວໃຫຍ່ A–Z",
+        "h": "ໃນໂໝດຝຶກຂຽນ ກົດ ເລີ່ມແບບທົດສອບ ໃຫ້ໄດ້ 70% ຂຶ້ນໄປ",
+        "go": {
+          "v": "write",
+          "set": "upper"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "write_upper",
+          "min": 70
+        }
+      },
+      {
+        "id": "w-lower",
+        "t": "ຂຽນຕົວນ້ອຍ a–z",
+        "h": "ແບບທົດສອບຂຽນ ໃຫ້ໄດ້ 70% ຂຶ້ນໄປ",
+        "go": {
+          "v": "write",
+          "set": "lower"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "write_lower",
+          "min": 70
+        }
+      },
+      {
+        "id": "ph-vowel",
+        "t": "ສະຫຼະ a e i o u",
+        "h": "ຮຽນສຽງສັ້ນ-ສຽງຍາວ ໃນໂໝດສະຫຼະ-ສຽງ",
+        "go": {
+          "v": "phonic"
+        },
+        "manual": true,
+        "rule": null
+      },
+      {
+        "id": "ph-fam",
+        "t": "ກຸ່ມຄຳສຽງທ້າຍຄືກັນ",
+        "h": "ຮຽນ -at -et -it -ot -ut ແລະ ອື່ນໆ",
+        "go": {
+          "v": "phonic"
+        },
+        "manual": true,
+        "rule": null
+      },
+      {
+        "id": "ph-di",
+        "t": "ພະຍັນຊະນະຄູ່",
+        "h": "sh, ch, th, ph, wh, ck, ng, kn, wr",
+        "go": {
+          "v": "phonic"
+        },
+        "manual": true,
+        "rule": null
+      },
+      {
+        "id": "ph-team",
+        "t": "ສະຫຼະປະສົມ",
+        "h": "ai, ee, ea, oa, ow, oo, ou, oi, ar, er, or",
+        "go": {
+          "v": "phonic"
+        },
+        "manual": true,
+        "rule": null
+      },
+      {
+        "id": "ph-silent",
+        "t": "ກົດ Silent e",
+        "h": "hat → hate, cut → cute, kit → kite",
+        "go": {
+          "v": "phonic"
+        },
+        "manual": true,
+        "rule": null
+      },
+      {
+        "id": "ph-cons",
+        "t": "ພະຍັນຊະນະ 21 ໂຕ ແລະ ພະຍັນຊະນະຄວບ",
+        "h": "ຟັງສຽງທຸກໂຕ ແລະ ກຸ່ມຄວບ bl br cl…",
+        "go": {
+          "v": "phonic"
+        },
+        "manual": true,
+        "rule": null
+      },
+      {
+        "id": "ph-ear",
+        "t": "ຝຶກຫູ ແຍກສຽງໃກ້ກັນ",
+        "h": "ຟັງແລ້ວເລືອກຄຳ ໃຫ້ຖືກ 8/10 ຂຶ້ນໄປ",
+        "go": {
+          "v": "phonic"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "ear",
+          "min": 8
+        }
+      },
+      {
+        "id": "t-home",
+        "t": "ພິມແຖວກາງ asdf jkl",
+        "h": "ໃນໂໝດຝຶກພິມ ພິມຈົບໜຶ່ງຊຸດ ໃຫ້ຖືກ 95% ຂຶ້ນໄປ",
+        "go": {
+          "v": "type"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "type_acc",
+          "min": 95
+        }
+      },
+      {
+        "id": "t-speed",
+        "t": "ພິມໃຫ້ໄດ້ 20 WPM",
+        "h": "ຝຶກພິມຈົນຄວາມໄວຮອດ 20 ຄຳຕໍ່ນາທີ",
+        "go": {
+          "v": "type"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "type_wpm",
+          "min": 20
+        }
+      }
+    ]
+  },
+  {
+    "title": "ລະດັບ 2 · ຕົວເລກ",
+    "desc": "ຂຽນ ແລະ ອ່ານຕົວເລກ ແຕ່ 1 ຫາ ໜຶ່ງລ້ານ",
+    "units": [
+      {
+        "id": "w-digit",
+        "t": "ຂຽນຕົວເລກ 0–9",
+        "h": "ແບບທົດສອບຂຽນ ໃຫ້ໄດ້ 70% ຂຶ້ນໄປ",
+        "go": {
+          "v": "write",
+          "set": "digit"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "write_digit",
+          "min": 70
+        }
+      },
+      {
+        "id": "w-numword",
+        "t": "ຂຽນຄຳອ່ານຕົວເລກ",
+        "h": "one, ten, one hundred … ແບບທົດສອບ 70% ຂຶ້ນໄປ",
+        "go": {
+          "v": "write",
+          "set": "numword"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "write_numword",
+          "min": 70
+        }
+      },
+      {
+        "id": "q-number",
+        "t": "ຖາມ-ຕອບ ຕົວເລກ",
+        "h": "ໄດ້ 8/10 ຂຶ້ນໄປ",
+        "go": {
+          "v": "quiz",
+          "cat": "number"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_number",
+          "min": 8
+        }
+      }
+    ]
+  },
+  {
+    "title": "ລະດັບ 3 · ຄຳສັບປະຈຳວັນ",
+    "desc": "ຄຳທີ່ໃຊ້ທຸກມື້ — ທັກທາຍ ຄອບຄົວ ສີ ວັນ ອາຫານ",
+    "units": [
+      {
+        "id": "q-greet",
+        "t": "ທັກທາຍ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "greet"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_greet",
+          "min": 8
+        }
+      },
+      {
+        "id": "s-greet",
+        "t": "ສະກົດຄຳທັກທາຍ",
+        "h": "ພິມສະກົດ ໄດ້ 8/10",
+        "go": {
+          "v": "spell",
+          "cat": "greet"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "spell_greet",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-family",
+        "t": "ຄອບຄົວ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "family"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_family",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-color",
+        "t": "ສີ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "color"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_color",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-day",
+        "t": "ວັນ-ເວລາ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "day"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_day",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-food",
+        "t": "ອາຫານ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "food"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_food",
+          "min": 8
+        }
+      }
+    ]
+  },
+  {
+    "title": "ລະດັບ 4 · ຄຳສັບຂະຫຍາຍ",
+    "desc": "ຄຳກິລິຍາ ໂຮງຮຽນ ຮ່າງກາຍ ແລະ ດິນຟ້າອາກາດ",
+    "units": [
+      {
+        "id": "q-verb",
+        "t": "ຄຳກິລິຍາ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "verb"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_verb",
+          "min": 8
+        }
+      },
+      {
+        "id": "s-verb",
+        "t": "ສະກົດຄຳກິລິຍາ",
+        "h": "ພິມສະກົດ ໄດ້ 8/10",
+        "go": {
+          "v": "spell",
+          "cat": "verb"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "spell_verb",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-school",
+        "t": "ໂຮງຮຽນ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "school"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_school",
+          "min": 8
+        }
+      },
+      {
+        "id": "s-school",
+        "t": "ສະກົດຄຳໂຮງຮຽນ",
+        "h": "ພິມສະກົດ ໄດ້ 8/10",
+        "go": {
+          "v": "spell",
+          "cat": "school"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "spell_school",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-body",
+        "t": "ຮ່າງກາຍ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "body"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_body",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-weather",
+        "t": "ດິນຟ້າອາກາດ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "weather"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_weather",
+          "min": 8
+        }
+      }
+    ]
+  },
+  {
+    "title": "ລະດັບ 5 · ປະໂຫຍກ ແລະ ໄວຍາກອນ",
+    "desc": "ປະກອບເປັນປະໂຫຍກໃຊ້ໄດ້ຈິງ",
+    "units": [
+      {
+        "id": "g-build",
+        "t": "ໂຄງສ້າງ ປະທານ-ກິລິຍາ-ກຳມະ",
+        "h": "ລອງສ້າງປະໂຫຍກໃນໂໝດປະໂຫຍກ",
+        "go": {
+          "v": "grammar"
+        },
+        "manual": true,
+        "rule": null
+      },
+      {
+        "id": "b-learn",
+        "t": "ພື້ນຖານ 6 ຂໍ້ກ່ອນຕໍ່ປະໂຫຍກ",
+        "h": "ອ່ານບົດຮຽນພື້ນຖານໃນແຖບສ້າງປະໂຫຍກ",
+        "go": {
+          "v": "build"
+        },
+        "manual": true,
+        "rule": null
+      },
+      {
+        "id": "b-easy",
+        "t": "ຕໍ່ປະໂຫຍກບອກເລົ່າ",
+        "h": "ຖືກຕິດກັນ 5 ຂໍ້ ໃນລະດັບ 1",
+        "go": {
+          "v": "build"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "build_b1",
+          "min": 5
+        }
+      },
+      {
+        "id": "b-neg",
+        "t": "ຕໍ່ປະໂຫຍກປະຕິເສດ ແລະ ຄຳຖາມ",
+        "h": "ຖືກຕິດກັນ 5 ຂໍ້ ທັງລະດັບ 3 ແລະ 4",
+        "go": {
+          "v": "build"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "build_b3",
+          "min": 5
+        }
+      },
+      {
+        "id": "b-long",
+        "t": "ຕໍ່ປະໂຫຍກຍາວ",
+        "h": "ຖືກຕິດກັນ 5 ຂໍ້ ໃນລະດັບ 5 ແລະ 6",
+        "go": {
+          "v": "build"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "build_b5",
+          "min": 5
+        }
+      },
+      {
+        "id": "g-drill",
+        "t": "ກົດການຕື່ມ s",
+        "h": "ແບບຝຶກຫົວຂໍ້ ປະທານ-ກິລິຍາ-ກຳມະ ໄດ້ 5/6",
+        "go": {
+          "v": "grammar"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "g_svo",
+          "min": 5
+        }
+      },
+      {
+        "id": "g-art",
+        "t": "a / an / the",
+        "h": "ແບບຝຶກໄດ້ 5/6 ຂຶ້ນໄປ",
+        "go": {
+          "v": "grammar"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "g_art",
+          "min": 5
+        }
+      },
+      {
+        "id": "g-plural",
+        "t": "ພະຫຸພົດ",
+        "h": "ແບບຝຶກໄດ້ 5/6 ຂຶ້ນໄປ",
+        "go": {
+          "v": "grammar"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "g_plural",
+          "min": 5
+        }
+      },
+      {
+        "id": "g-neg",
+        "t": "ປະຕິເສດ don't / doesn't",
+        "h": "ແບບຝຶກໄດ້ 5/6 ຂຶ້ນໄປ",
+        "go": {
+          "v": "grammar"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "g_neg",
+          "min": 5
+        }
+      },
+      {
+        "id": "g-quest",
+        "t": "ຄຳຖາມ Do / Does / Wh-",
+        "h": "ແບບຝຶກໄດ້ 5/6 ຂຶ້ນໄປ",
+        "go": {
+          "v": "grammar"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "g_quest",
+          "min": 5
+        }
+      },
+      {
+        "id": "g-past",
+        "t": "ອະດີດການ",
+        "h": "ແບບຝຶກໄດ້ 5/6 ຂຶ້ນໄປ",
+        "go": {
+          "v": "grammar"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "g_past",
+          "min": 5
+        }
+      },
+      {
+        "id": "g-prep",
+        "t": "in / on / at",
+        "h": "ແບບຝຶກໄດ້ 5/6 ຂຶ້ນໄປ",
+        "go": {
+          "v": "grammar"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "g_prep",
+          "min": 5
+        }
+      },
+      {
+        "id": "q-phrase",
+        "t": "ປະໂຫຍກໃຊ້ແທ້",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "phrase"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_phrase",
+          "min": 8
+        }
+      },
+      {
+        "id": "s-phrase",
+        "t": "ສະກົດປະໂຫຍກ",
+        "h": "ພິມສະກົດ ໄດ້ 7/10 ຂຶ້ນໄປ",
+        "go": {
+          "v": "spell",
+          "cat": "phrase"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "spell_phrase",
+          "min": 7
+        }
+      },
+      {
+        "id": "w-word",
+        "t": "ຂຽນຄຳສັບຕາມສຽງ",
+        "h": "ແບບທົດສອບຂຽນ ໝວດຄຳສັບ ໃຫ້ໄດ້ 70%",
+        "go": {
+          "v": "write",
+          "set": "word"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "write_word",
+          "min": 70
+        }
+      },
+      {
+        "id": "t-fast",
+        "t": "ພິມໃຫ້ໄດ້ 35 WPM",
+        "h": "ຝຶກພິມໂໝດປະໂຫຍກ ຫຼື ບົດອ່ານ ຈົນຮອດ 35 WPM",
+        "go": {
+          "v": "type"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "type_wpm",
+          "min": 35
+        }
+      }
+    ]
+  },
+  {
+    "title": "ລະດັບ 6 · ການອ່ານ",
+    "desc": "ອ່ານຂໍ້ຄວາມຈິງ ແລ້ວຕອບຄຳຖາມໃຫ້ຖືກ",
+    "units": [
+      {
+        "id": "r1",
+        "t": "ບົດອ່ານ My Family ແລະ A Day at School",
+        "h": "ຕອບຖືກ 2/3 ຂຶ້ນໄປ ທັງສອງບົດ",
+        "go": {
+          "v": "read"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "read_p1",
+          "min": 2
+        }
+      },
+      {
+        "id": "r2",
+        "t": "ບົດອ່ານ Breakfast ແລະ The Weather Today",
+        "h": "ຕອບຖືກ 2/3 ຂຶ້ນໄປ ທັງສອງບົດ",
+        "go": {
+          "v": "read"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "read_p3",
+          "min": 2
+        }
+      },
+      {
+        "id": "r3",
+        "t": "ບົດອ່ານ At the Market ແລະ My Friend Bee",
+        "h": "ຕອບຖືກ 2/3 ຂຶ້ນໄປ ທັງສອງບົດ",
+        "go": {
+          "v": "read"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "read_p5",
+          "min": 2
+        }
+      },
+      {
+        "id": "r4",
+        "t": "ບົດອ່ານ Yesterday ແລະ Learning English",
+        "h": "ຕອບຖືກ 2/3 ຂຶ້ນໄປ ທັງສອງບົດ",
+        "go": {
+          "v": "read"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "read_p7",
+          "min": 2
+        }
+      }
+    ]
+  },
+  {
+    "title": "ລະດັບ 7 · ຄັງຄຳສັບຂະຫຍາຍ",
+    "desc": "ອີກ 12 ໝວດ ປະມານ 300 ຄຳ ທີ່ໃຊ້ໃນຊີວິດປະຈຳວັນ",
+    "units": [
+      {
+        "id": "q-common",
+        "t": "ຄຳພື້ນຖານ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "common"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_common",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-adj",
+        "t": "ຄຳຄຸນນາມ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "adj"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_adj",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-home",
+        "t": "ເຮືອນ-ເຄື່ອງໃຊ້",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "home"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_home",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-clothes",
+        "t": "ເສື້ອຜ້າ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "clothes"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_clothes",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-animal",
+        "t": "ສັດ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "animal"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_animal",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-travel",
+        "t": "ເດີນທາງ-ສະຖານທີ່",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "travel"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_travel",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-job",
+        "t": "ອາຊີບ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "job"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_job",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-shop",
+        "t": "ຊື້ເຄື່ອງ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "shop"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_shop",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-health",
+        "t": "ສຸຂະພາບ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "health"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_health",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-tech",
+        "t": "ເທັກໂນໂລຢີ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "tech"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_tech",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-dev",
+        "t": "ໂປຣແກຣມເມີ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "dev"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_dev",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-gram",
+        "t": "ຄຳສັບໄວຍາກອນ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "gram"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_gram",
+          "min": 8
+        }
+      },
+      {
+        "id": "sp-say",
+        "t": "ອອກສຽງໃຫ້ເຄື່ອງເຂົ້າໃຈ",
+        "h": "ໃນແຖບຝຶກເວົ້າ ອອກສຽງຜ່ານ 10 ຄຳ",
+        "go": {
+          "v": "speak"
+        },
+        "manual": false,
+        "rule": {
+          "type": "spoke",
+          "min": 10
+        }
+      },
+      {
+        "id": "dc-write",
+        "t": "ຟັງປະໂຫຍກແລ້ວພິມ",
+        "h": "ຂຽນຕາມຄຳບອກ ໃຫ້ຖືກ 90% ຂຶ້ນໄປ",
+        "go": {
+          "v": "dict"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "dict",
+          "min": 90
+        }
+      },
+      {
+        "id": "q-nature",
+        "t": "ທຳມະຊາດ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "nature"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_nature",
+          "min": 8
+        }
+      },
+      {
+        "id": "q-feeling",
+        "t": "ຄວາມຮູ້ສຶກ",
+        "h": "ຖາມ-ຕອບ ໄດ້ 8/10",
+        "go": {
+          "v": "quiz",
+          "cat": "feeling"
+        },
+        "manual": false,
+        "rule": {
+          "type": "best",
+          "key": "quiz_feeling",
+          "min": 8
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,669 @@
+{
+  "SUBJ": [
+    {
+      "en": "I",
+      "lo": "ຂ້ອຍ",
+      "s": false
+    },
+    {
+      "en": "You",
+      "lo": "ເຈົ້າ",
+      "s": false
+    },
+    {
+      "en": "He",
+      "lo": "ລາວ (ຜູ້ຊາຍ)",
+      "s": true
+    },
+    {
+      "en": "She",
+      "lo": "ລາວ (ຜູ້ຍິງ)",
+      "s": true
+    },
+    {
+      "en": "We",
+      "lo": "ພວກເຮົາ",
+      "s": false
+    },
+    {
+      "en": "They",
+      "lo": "ພວກເຂົາ",
+      "s": false
+    }
+  ],
+  "VERB": [
+    {
+      "en": "eat",
+      "lo": "ກິນ"
+    },
+    {
+      "en": "drink",
+      "lo": "ດື່ມ"
+    },
+    {
+      "en": "read",
+      "lo": "ອ່ານ"
+    },
+    {
+      "en": "write",
+      "lo": "ຂຽນ"
+    },
+    {
+      "en": "like",
+      "lo": "ມັກ"
+    },
+    {
+      "en": "want",
+      "lo": "ຕ້ອງການ"
+    },
+    {
+      "en": "buy",
+      "lo": "ຊື້"
+    },
+    {
+      "en": "see",
+      "lo": "ເຫັນ"
+    }
+  ],
+  "OBJ": [
+    {
+      "en": "rice",
+      "lo": "ເຂົ້າ"
+    },
+    {
+      "en": "water",
+      "lo": "ນ້ຳ"
+    },
+    {
+      "en": "a book",
+      "lo": "ປຶ້ມ"
+    },
+    {
+      "en": "a letter",
+      "lo": "ຈົດໝາຍ"
+    },
+    {
+      "en": "coffee",
+      "lo": "ກາເຟ"
+    },
+    {
+      "en": "fish",
+      "lo": "ປາ"
+    },
+    {
+      "en": "a pen",
+      "lo": "ບິກ"
+    },
+    {
+      "en": "fruit",
+      "lo": "ໝາກໄມ້"
+    }
+  ],
+  "GTOPIC": [
+    {
+      "id": "svo",
+      "t": "ປະທານ-ກິລິຍາ-ກຳມະ",
+      "builder": 1
+    },
+    {
+      "id": "art",
+      "t": "a / an / the",
+      "rule": "<b>a</b> ໃຊ້ກັບຄຳທີ່ຂຶ້ນຕົ້ນດ້ວຍ<b>ສຽງພະຍັນຊະນະ</b> · <b>an</b> ໃຊ້ກັບຄຳທີ່ຂຶ້ນຕົ້ນດ້ວຍ<b>ສຽງສະຫຼະ</b> (a e i o u) · <b>the</b> ໃຊ້ເມື່ອຜູ້ຟັງຮູ້ຢູ່ແລ້ວວ່າໝາຍເຖິງອັນໃດ. ສຳຄັນ: ເບິ່ງທີ່ <b>ສຽງ</b> ບໍ່ແມ່ນຕົວອັກສອນ",
+      "ex": [
+        {
+          "en": "a book",
+          "lo": "ປຶ້ມຫົວໜຶ່ງ"
+        },
+        {
+          "en": "an egg",
+          "lo": "ໄຂ່ໜ່ວຍໜຶ່ງ"
+        },
+        {
+          "en": "an apple",
+          "lo": "ໝາກໂປມໜ່ວຍໜຶ່ງ"
+        },
+        {
+          "en": "the sun",
+          "lo": "ຕາເວັນ (ມີດວງດຽວ)"
+        },
+        {
+          "en": "an hour",
+          "lo": "ໜຶ່ງຊົ່ວໂມງ (h ບໍ່ອອກສຽງ)"
+        }
+      ],
+      "drill": [
+        {
+          "q": "___ apple",
+          "o": [
+            "an",
+            "a"
+          ],
+          "a": "an",
+          "why": "apple ຂຶ້ນຕົ້ນດ້ວຍສຽງສະຫຼະ"
+        },
+        {
+          "q": "___ book",
+          "o": [
+            "a",
+            "an"
+          ],
+          "a": "a"
+        },
+        {
+          "q": "___ egg",
+          "o": [
+            "an",
+            "a"
+          ],
+          "a": "an"
+        },
+        {
+          "q": "___ teacher",
+          "o": [
+            "a",
+            "an"
+          ],
+          "a": "a"
+        },
+        {
+          "q": "___ orange",
+          "o": [
+            "an",
+            "a"
+          ],
+          "a": "an"
+        },
+        {
+          "q": "___ pen",
+          "o": [
+            "a",
+            "an"
+          ],
+          "a": "a"
+        },
+        {
+          "q": "___ hour",
+          "o": [
+            "an",
+            "a"
+          ],
+          "a": "an",
+          "why": "h ບໍ່ອອກສຽງ ຈຶ່ງເລີ່ມດ້ວຍສຽງສະຫຼະ"
+        },
+        {
+          "q": "___ university",
+          "o": [
+            "a",
+            "an"
+          ],
+          "a": "a",
+          "why": "ອ່ານວ່າ ຢູ- ເປັນສຽງພະຍັນຊະນະ"
+        }
+      ]
+    },
+    {
+      "id": "plural",
+      "t": "ພະຫຸພົດ (ຫຼາຍກວ່າໜຶ່ງ)",
+      "rule": "ສ່ວນຫຼາຍຕື່ມ <b>-s</b> · ລົງທ້າຍ s, x, ch, sh ຕື່ມ <b>-es</b> · ພະຍັນຊະນະ + y ປ່ຽນເປັນ <b>-ies</b> · ແຕ່ບາງຄຳປ່ຽນຮູບເລີຍ ຕ້ອງຈື່ເອົາ",
+      "ex": [
+        {
+          "en": "one book, two books",
+          "lo": "ປຶ້ມໜຶ່ງຫົວ, ສອງຫົວ"
+        },
+        {
+          "en": "one box, two boxes",
+          "lo": "ກ່ອງໜຶ່ງ, ສອງກ່ອງ"
+        },
+        {
+          "en": "one baby, two babies",
+          "lo": "ເດັກນ້ອຍໜຶ່ງ, ສອງ"
+        },
+        {
+          "en": "one man, two men",
+          "lo": "ຜູ້ຊາຍໜຶ່ງ, ສອງ"
+        },
+        {
+          "en": "one fish, two fish",
+          "lo": "ປາໜຶ່ງໂຕ, ສອງໂຕ (ຮູບດຽວກັນ)"
+        }
+      ],
+      "drill": [
+        {
+          "q": "one book → two ___",
+          "o": [
+            "books",
+            "bookes"
+          ],
+          "a": "books"
+        },
+        {
+          "q": "one box → two ___",
+          "o": [
+            "boxes",
+            "boxs"
+          ],
+          "a": "boxes",
+          "why": "ລົງທ້າຍ x ຕື່ມ es"
+        },
+        {
+          "q": "one baby → two ___",
+          "o": [
+            "babies",
+            "babys"
+          ],
+          "a": "babies",
+          "why": "ພະຍັນຊະນະ + y → ies"
+        },
+        {
+          "q": "one man → two ___",
+          "o": [
+            "men",
+            "mans"
+          ],
+          "a": "men",
+          "why": "ປ່ຽນຮູບເລີຍ"
+        },
+        {
+          "q": "one child → two ___",
+          "o": [
+            "children",
+            "childs"
+          ],
+          "a": "children"
+        },
+        {
+          "q": "one fish → two ___",
+          "o": [
+            "fish",
+            "fishes"
+          ],
+          "a": "fish",
+          "why": "ຮູບດຽວກັນ"
+        },
+        {
+          "q": "one watch → two ___",
+          "o": [
+            "watches",
+            "watchs"
+          ],
+          "a": "watches"
+        },
+        {
+          "q": "one day → two ___",
+          "o": [
+            "days",
+            "daies"
+          ],
+          "a": "days",
+          "why": "ສະຫຼະ + y ຕື່ມ s ທຳມະດາ"
+        }
+      ]
+    },
+    {
+      "id": "neg",
+      "t": "ປະຕິເສດ don't / doesn't",
+      "rule": "I, You, We, They + <b>don't</b> + ກິລິຍາ · He, She, It + <b>doesn't</b> + ກິລິຍາ. ຈື່ໄວ້: ເມື່ອໃຊ້ doesn't ແລ້ວ ກິລິຍາກັບມາເປັນ<b>ຮູບເດີມ</b> ບໍ່ຕື່ມ s ອີກ",
+      "ex": [
+        {
+          "en": "I don't like coffee.",
+          "lo": "ຂ້ອຍບໍ່ມັກກາເຟ"
+        },
+        {
+          "en": "He doesn't eat fish.",
+          "lo": "ລາວບໍ່ກິນປາ"
+        },
+        {
+          "en": "They don't go to school.",
+          "lo": "ພວກເຂົາບໍ່ໄປໂຮງຮຽນ"
+        },
+        {
+          "en": "She doesn't drink milk.",
+          "lo": "ລາວບໍ່ດື່ມນົມ"
+        },
+        {
+          "en": "We don't want water.",
+          "lo": "ພວກເຮົາບໍ່ຕ້ອງການນ້ຳ"
+        }
+      ],
+      "drill": [
+        {
+          "q": "I ___ like coffee.",
+          "o": [
+            "don't",
+            "doesn't"
+          ],
+          "a": "don't"
+        },
+        {
+          "q": "He ___ like coffee.",
+          "o": [
+            "doesn't",
+            "don't"
+          ],
+          "a": "doesn't"
+        },
+        {
+          "q": "They ___ eat fish.",
+          "o": [
+            "don't",
+            "doesn't"
+          ],
+          "a": "don't"
+        },
+        {
+          "q": "She ___ go to school.",
+          "o": [
+            "doesn't",
+            "don't"
+          ],
+          "a": "doesn't"
+        },
+        {
+          "q": "He doesn't ___ rice.",
+          "o": [
+            "eat",
+            "eats"
+          ],
+          "a": "eat",
+          "why": "ຫຼັງ doesn't ໃຊ້ກິລິຍາຮູບເດີມ"
+        },
+        {
+          "q": "We ___ want water.",
+          "o": [
+            "don't",
+            "doesn't"
+          ],
+          "a": "don't"
+        },
+        {
+          "q": "It ___ rain today.",
+          "o": [
+            "doesn't",
+            "don't"
+          ],
+          "a": "doesn't"
+        }
+      ]
+    },
+    {
+      "id": "quest",
+      "t": "ຄຳຖາມ Do / Does / Wh-",
+      "rule": "ຖາມແບບຕອບ ແມ່ນ/ບໍ່: <b>Do</b> + I/you/we/they · <b>Does</b> + he/she/it · ກິລິຍາເປັນຮູບເດີມສະເໝີ. ຖາມຫາຂໍ້ມູນໃຊ້ <b>What</b> ຫຍັງ · <b>Where</b> ຢູ່ໃສ · <b>When</b> ເມື່ອໃດ · <b>Who</b> ໃຜ · <b>How much</b> ເທົ່າໃດ",
+      "ex": [
+        {
+          "en": "Do you like rice?",
+          "lo": "ເຈົ້າມັກເຂົ້າບໍ"
+        },
+        {
+          "en": "Does he work here?",
+          "lo": "ລາວເຮັດວຽກຢູ່ນີ້ບໍ"
+        },
+        {
+          "en": "What is your name?",
+          "lo": "ເຈົ້າຊື່ຫຍັງ"
+        },
+        {
+          "en": "Where do you live?",
+          "lo": "ເຈົ້າຢູ່ໃສ"
+        },
+        {
+          "en": "How much is it?",
+          "lo": "ລາຄາເທົ່າໃດ"
+        }
+      ],
+      "drill": [
+        {
+          "q": "___ you like rice?",
+          "o": [
+            "Do",
+            "Does"
+          ],
+          "a": "Do"
+        },
+        {
+          "q": "___ she like rice?",
+          "o": [
+            "Does",
+            "Do"
+          ],
+          "a": "Does"
+        },
+        {
+          "q": "___ do you go? — To school.",
+          "o": [
+            "Where",
+            "What"
+          ],
+          "a": "Where"
+        },
+        {
+          "q": "___ is your name? — Noy.",
+          "o": [
+            "What",
+            "Where"
+          ],
+          "a": "What"
+        },
+        {
+          "q": "___ do you study? — At night.",
+          "o": [
+            "When",
+            "Who"
+          ],
+          "a": "When"
+        },
+        {
+          "q": "___ is your teacher? — Mr. Bee.",
+          "o": [
+            "Who",
+            "When"
+          ],
+          "a": "Who"
+        },
+        {
+          "q": "Does he ___ coffee?",
+          "o": [
+            "drink",
+            "drinks"
+          ],
+          "a": "drink",
+          "why": "ຫຼັງ Does ໃຊ້ກິລິຍາຮູບເດີມ"
+        }
+      ]
+    },
+    {
+      "id": "past",
+      "t": "ອະດີດການ (ເລື່ອງທີ່ຜ່ານມາ)",
+      "rule": "ຄຳກິລິຍາທົ່ວໄປຕື່ມ <b>-ed</b> (work → worked) ແຕ່ຄຳທີ່ໃຊ້ເລື້ອຍທີ່ສຸດຈະ<b>ປ່ຽນຮູບເລີຍ</b> ຕ້ອງທ່ອງຈື່ເອົາ",
+      "ex": [
+        {
+          "en": "eat → ate",
+          "lo": "ກິນ → ກິນແລ້ວ"
+        },
+        {
+          "en": "go → went",
+          "lo": "ໄປ → ໄປແລ້ວ"
+        },
+        {
+          "en": "see → saw",
+          "lo": "ເຫັນ → ເຫັນແລ້ວ"
+        },
+        {
+          "en": "buy → bought",
+          "lo": "ຊື້ → ຊື້ແລ້ວ"
+        },
+        {
+          "en": "Yesterday I went to Vientiane.",
+          "lo": "ມື້ວານນີ້ຂ້ອຍໄປວຽງຈັນ"
+        }
+      ],
+      "drill": [
+        {
+          "q": "eat → ___",
+          "o": [
+            "ate",
+            "eated"
+          ],
+          "a": "ate"
+        },
+        {
+          "q": "go → ___",
+          "o": [
+            "went",
+            "goed"
+          ],
+          "a": "went"
+        },
+        {
+          "q": "see → ___",
+          "o": [
+            "saw",
+            "seed"
+          ],
+          "a": "saw"
+        },
+        {
+          "q": "write → ___",
+          "o": [
+            "wrote",
+            "writed"
+          ],
+          "a": "wrote"
+        },
+        {
+          "q": "buy → ___",
+          "o": [
+            "bought",
+            "buyed"
+          ],
+          "a": "bought"
+        },
+        {
+          "q": "drink → ___",
+          "o": [
+            "drank",
+            "drinked"
+          ],
+          "a": "drank"
+        },
+        {
+          "q": "work → ___",
+          "o": [
+            "worked",
+            "wrok"
+          ],
+          "a": "worked",
+          "why": "ຄຳທຳມະດາຕື່ມ -ed"
+        },
+        {
+          "q": "have → ___",
+          "o": [
+            "had",
+            "haved"
+          ],
+          "a": "had"
+        },
+        {
+          "q": "is → ___",
+          "o": [
+            "was",
+            "ised"
+          ],
+          "a": "was"
+        }
+      ]
+    },
+    {
+      "id": "prep",
+      "t": "in / on / at",
+      "rule": "ເວລາ: <b>at</b> + ໂມງ (at 7 o'clock) · <b>on</b> + ວັນ (on Monday) · <b>in</b> + ເດືອນ, ປີ, ຕອນຂອງມື້ (in May, in the morning). ສະຖານທີ່: <b>in</b> ຢູ່ໃນ · <b>on</b> ຢູ່ເທິງ · <b>at</b> ຢູ່ຈຸດໃດຈຸດໜຶ່ງ (at home, at school)",
+      "ex": [
+        {
+          "en": "at 7 o'clock",
+          "lo": "ຕອນ 7 ໂມງ"
+        },
+        {
+          "en": "on Monday",
+          "lo": "ໃນວັນຈັນ"
+        },
+        {
+          "en": "in the morning",
+          "lo": "ຕອນເຊົ້າ"
+        },
+        {
+          "en": "The book is on the table.",
+          "lo": "ປຶ້ມຢູ່ເທິງໂຕະ"
+        },
+        {
+          "en": "I am at home.",
+          "lo": "ຂ້ອຍຢູ່ເຮືອນ"
+        }
+      ],
+      "drill": [
+        {
+          "q": "I go to school ___ Monday.",
+          "o": [
+            "on",
+            "in"
+          ],
+          "a": "on",
+          "why": "on + ວັນ"
+        },
+        {
+          "q": "I get up ___ 6 o'clock.",
+          "o": [
+            "at",
+            "on"
+          ],
+          "a": "at",
+          "why": "at + ເວລາ"
+        },
+        {
+          "q": "We study ___ the morning.",
+          "o": [
+            "in",
+            "at"
+          ],
+          "a": "in",
+          "why": "in + ຕອນຂອງມື້"
+        },
+        {
+          "q": "The book is ___ the table.",
+          "o": [
+            "on",
+            "in"
+          ],
+          "a": "on",
+          "why": "on = ເທິງ"
+        },
+        {
+          "q": "The pen is ___ the bag.",
+          "o": [
+            "in",
+            "on"
+          ],
+          "a": "in",
+          "why": "in = ຢູ່ໃນ"
+        },
+        {
+          "q": "She was born ___ May.",
+          "o": [
+            "in",
+            "on"
+          ],
+          "a": "in",
+          "why": "in + ເດືອນ"
+        },
+        {
+          "q": "I am ___ home.",
+          "o": [
+            "at",
+            "in"
+          ],
+          "a": "at",
+          "why": "at home ເປັນສຳນວນຕາຍຕົວ"
+        }
+      ]
+    }
+  ]
+}

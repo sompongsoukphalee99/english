@@ -1,0 +1,18 @@
+{
+  "name": "ຝຶກພາສາອັງກິດ — Lao English Trainer",
+  "short_name": "ຝຶກອັງກິດ",
+  "description": "ຫຼັກສູດຮຽນພາສາອັງກິດສຳລັບຄົນລາວ Pre-A1 → B2 ແບບ Offline-First",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EEF2F7",
+  "theme_color": "#1B4F9C",
+  "lang": "lo",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+[
+  {
+    "id": "p1",
+    "t": "My Family",
+    "lv": 1,
+    "s": [
+      [
+        "My name is Noy.",
+        "ຂ້ອຍຊື່ ນ້ອຍ"
+      ],
+      [
+        "I have one brother and one sister.",
+        "ຂ້ອຍມີອ້າຍໜຶ່ງຄົນ ແລະ ເອື້ອຍໜຶ່ງຄົນ"
+      ],
+      [
+        "My father is a teacher.",
+        "ພໍ່ຂ້ອຍເປັນຄູ"
+      ],
+      [
+        "My mother likes coffee.",
+        "ແມ່ຂ້ອຍມັກກາເຟ"
+      ],
+      [
+        "We are a happy family.",
+        "ພວກເຮົາເປັນຄອບຄົວທີ່ມີຄວາມສຸກ"
+      ]
+    ],
+    "q": [
+      {
+        "q": "Who is a teacher?",
+        "o": [
+          "My father",
+          "My mother",
+          "My sister"
+        ],
+        "a": "My father"
+      },
+      {
+        "q": "What does the mother like?",
+        "o": [
+          "coffee",
+          "water",
+          "rice"
+        ],
+        "a": "coffee"
+      },
+      {
+        "q": "How many brothers does Noy have?",
+        "o": [
+          "one",
+          "two",
+          "three"
+        ],
+        "a": "one"
+      }
+    ]
+  },
+  {
+    "id": "p2",
+    "t": "A Day at School",
+    "lv": 1,
+    "s": [
+      [
+        "I go to school every day.",
+        "ຂ້ອຍໄປໂຮງຮຽນທຸກມື້"
+      ],
+      [
+        "I have a book, a pen and a pencil.",
+        "ຂ້ອຍມີປຶ້ມ ບິກ ແລະ ສໍ"
+      ],
+      [
+        "My teacher is very good.",
+        "ຄູຂອງຂ້ອຍດີຫຼາຍ"
+      ],
+      [
+        "We read and write in class.",
+        "ພວກເຮົາອ່ານ ແລະ ຂຽນໃນຫ້ອງຮຽນ"
+      ],
+      [
+        "I like school.",
+        "ຂ້ອຍມັກໂຮງຮຽນ"
+      ]
+    ],
+    "q": [
+      {
+        "q": "What does the writer have?",
+        "o": [
+          "a book, a pen and a pencil",
+          "a car",
+          "a dog"
+        ],
+        "a": "a book, a pen and a pencil"
+      },
+      {
+        "q": "What do they do in class?",
+        "o": [
+          "read and write",
+          "eat and sleep",
+          "run"
+        ],
+        "a": "read and write"
+      },
+      {
+        "q": "How often does she go to school?",
+        "o": [
+          "every day",
+          "on Sunday",
+          "never"
+        ],
+        "a": "every day"
+      }
+    ]
+  },
+  {
+    "id": "p3",
+    "t": "Breakfast",
+    "lv": 1,
+    "s": [
+      [
+        "In the morning I eat rice and egg.",
+        "ຕອນເຊົ້າຂ້ອຍກິນເຂົ້າ ແລະ ໄຂ່"
+      ],
+      [
+        "I drink water.",
+        "ຂ້ອຍດື່ມນ້ຳ"
+      ],
+      [
+        "My sister drinks milk.",
+        "ເອື້ອຍຂ້ອຍດື່ມນົມ"
+      ],
+      [
+        "She does not like coffee.",
+        "ລາວບໍ່ມັກກາເຟ"
+      ]
+    ],
+    "q": [
+      {
+        "q": "What does the sister drink?",
+        "o": [
+          "milk",
+          "coffee",
+          "water"
+        ],
+        "a": "milk"
+      },
+      {
+        "q": "Does the sister like coffee?",
+        "o": [
+          "No, she does not.",
+          "Yes, she does.",
+          "She drinks coffee."
+        ],
+        "a": "No, she does not."
+      },
+      {
+        "q": "When does he eat rice and egg?",
+        "o": [
+          "in the morning",
+          "at night",
+          "on Monday"
+        ],
+        "a": "in the morning"
+      }
+    ]
+  },
+  {
+    "id": "p4",
+    "t": "The Weather Today",
+    "lv": 2,
+    "s": [
+      [
+        "Today is Monday.",
+        "ມື້ນີ້ແມ່ນວັນຈັນ"
+      ],
+      [
+        "The sun is hot.",
+        "ຕາເວັນຮ້ອນ"
+      ],
+      [
+        "There are no clouds in the sky.",
+        "ບໍ່ມີເມກຢູ່ທ້ອງຟ້າ"
+      ],
+      [
+        "Tomorrow it will rain.",
+        "ມື້ອື່ນຝົນຊິຕົກ"
+      ],
+      [
+        "I will stay at home.",
+        "ຂ້ອຍຈະຢູ່ເຮືອນ"
+      ]
+    ],
+    "q": [
+      {
+        "q": "What day is it?",
+        "o": [
+          "Monday",
+          "Sunday",
+          "Friday"
+        ],
+        "a": "Monday"
+      },
+      {
+        "q": "What will happen tomorrow?",
+        "o": [
+          "rain",
+          "snow",
+          "wind"
+        ],
+        "a": "rain"
+      },
+      {
+        "q": "Where will he stay tomorrow?",
+        "o": [
+          "at home",
+          "at school",
+          "at the market"
+        ],
+        "a": "at home"
+      }
+    ]
+  },
+  {
+    "id": "p5",
+    "t": "At the Market",
+    "lv": 2,
+    "s": [
+      [
+        "I go to the market on Saturday.",
+        "ຂ້ອຍໄປຕະຫຼາດໃນວັນເສົາ"
+      ],
+      [
+        "I buy fish, vegetables and fruit.",
+        "ຂ້ອຍຊື້ປາ ຜັກ ແລະ ໝາກໄມ້"
+      ],
+      [
+        "The fish is one hundred thousand kip.",
+        "ປາລາຄາໜຶ່ງແສນກີບ"
+      ],
+      [
+        "It is not expensive.",
+        "ມັນບໍ່ແພງ"
+      ],
+      [
+        "Then I come home and cook dinner.",
+        "ຈາກນັ້ນຂ້ອຍກັບບ້ານແລ້ວແຕ່ງກິນແລງ"
+      ]
+    ],
+    "q": [
+      {
+        "q": "When does she go to the market?",
+        "o": [
+          "on Saturday",
+          "on Monday",
+          "every day"
+        ],
+        "a": "on Saturday"
+      },
+      {
+        "q": "How much is the fish?",
+        "o": [
+          "one hundred thousand kip",
+          "one thousand kip",
+          "ten kip"
+        ],
+        "a": "one hundred thousand kip"
+      },
+      {
+        "q": "What does she do after the market?",
+        "o": [
+          "cook dinner",
+          "go to school",
+          "sleep"
+        ],
+        "a": "cook dinner"
+      }
+    ]
+  },
+  {
+    "id": "p6",
+    "t": "My Friend Bee",
+    "lv": 2,
+    "s": [
+      [
+        "Bee is my friend.",
+        "ບີແມ່ນໝູ່ຂອງຂ້ອຍ"
+      ],
+      [
+        "She lives near my house.",
+        "ລາວຢູ່ໃກ້ເຮືອນຂ້ອຍ"
+      ],
+      [
+        "Every evening we run in the park.",
+        "ທຸກຕອນແລງພວກເຮົາແລ່ນຢູ່ສວນສາທາລະນະ"
+      ],
+      [
+        "Bee runs fast, but I run slowly.",
+        "ບີແລ່ນໄວ ແຕ່ຂ້ອຍແລ່ນຊ້າ"
+      ],
+      [
+        "We are both happy.",
+        "ພວກເຮົາທັງສອງມີຄວາມສຸກ"
+      ]
+    ],
+    "q": [
+      {
+        "q": "What do they do every evening?",
+        "o": [
+          "run in the park",
+          "read books",
+          "cook"
+        ],
+        "a": "run in the park"
+      },
+      {
+        "q": "Who runs fast?",
+        "o": [
+          "Bee",
+          "I",
+          "Nobody"
+        ],
+        "a": "Bee"
+      },
+      {
+        "q": "Where does Bee live?",
+        "o": [
+          "near my house",
+          "far away",
+          "in another country"
+        ],
+        "a": "near my house"
+      }
+    ]
+  },
+  {
+    "id": "p7",
+    "t": "Yesterday",
+    "lv": 3,
+    "s": [
+      [
+        "Yesterday I went to Vientiane.",
+        "ມື້ວານນີ້ຂ້ອຍໄປວຽງຈັນ"
+      ],
+      [
+        "I ate noodles with my family.",
+        "ຂ້ອຍກິນເຝີກັບຄອບຄົວ"
+      ],
+      [
+        "We saw the river in the evening.",
+        "ພວກເຮົາເຫັນແມ່ນ້ຳຕອນແລງ"
+      ],
+      [
+        "It was a good day.",
+        "ມັນເປັນມື້ທີ່ດີ"
+      ]
+    ],
+    "q": [
+      {
+        "q": "Where did he go?",
+        "o": [
+          "Vientiane",
+          "Luang Prabang",
+          "Pakse"
+        ],
+        "a": "Vientiane"
+      },
+      {
+        "q": "What did they eat?",
+        "o": [
+          "noodles",
+          "rice",
+          "fish"
+        ],
+        "a": "noodles"
+      },
+      {
+        "q": "When did they see the river?",
+        "o": [
+          "in the evening",
+          "in the morning",
+          "at night"
+        ],
+        "a": "in the evening"
+      }
+    ]
+  },
+  {
+    "id": "p8",
+    "t": "Learning English",
+    "lv": 3,
+    "s": [
+      [
+        "I study English every night.",
+        "ຂ້ອຍຮຽນພາສາອັງກິດທຸກຄືນ"
+      ],
+      [
+        "First I read the new words.",
+        "ກ່ອນອື່ນຂ້ອຍອ່ານຄຳສັບໃໝ່"
+      ],
+      [
+        "Then I write them five times.",
+        "ຈາກນັ້ນຂ້ອຍຂຽນມັນຫ້າເທື່ອ"
+      ],
+      [
+        "When I do not understand, I ask my teacher.",
+        "ເມື່ອຂ້ອຍບໍ່ເຂົ້າໃຈ ຂ້ອຍຖາມຄູ"
+      ],
+      [
+        "Little by little, I get better.",
+        "ເທື່ອລະໜ້ອຍ ຂ້ອຍກໍເກັ່ງຂຶ້ນ"
+      ]
+    ],
+    "q": [
+      {
+        "q": "What does he do first?",
+        "o": [
+          "read the new words",
+          "write them",
+          "ask the teacher"
+        ],
+        "a": "read the new words"
+      },
+      {
+        "q": "How many times does he write the words?",
+        "o": [
+          "five",
+          "two",
+          "ten"
+        ],
+        "a": "five"
+      },
+      {
+        "q": "Who does he ask when he does not understand?",
+        "o": [
+          "my teacher",
+          "my friend",
+          "my mother"
+        ],
+        "a": "my teacher"
+      }
+    ]
+  }
+]
