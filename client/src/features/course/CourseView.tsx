@@ -788,52 +788,47 @@ export function CourseView() {
         </div>
       )}
 
-      {/* 5-Tile Quick-Skill Dock (Vocabulary, Listening, Speaking, Grammar, Quiz) */}
+      {/* 5-Tile Quick-Skill Dock (Frameless crisp icons + Lao/EN labels) */}
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
         <button
-          className="card flex cursor-pointer flex-col items-center gap-1.5 p-3.5 text-center transition-all hover:border-[var(--accent)] active:scale-95"
+          className="card group flex cursor-pointer flex-col items-center gap-1.5 px-3 py-4 text-center transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-md active:scale-95"
           onClick={() => goTo("cards")}
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-blue-500/12 text-blue-600 dark:text-blue-400">
-            <BookOpen className="h-5 w-5" />
-          </div>
-          <span className="text-xs font-bold">ຄຳສັບ</span>
+          <BookOpen className="h-6 w-6 text-blue-600 transition-transform group-hover:scale-110 dark:text-blue-400" />
+          <span className="text-xs font-bold text-[var(--fg)]">ຄຳສັບ</span>
+          <span className="text-[10px] font-medium text-[var(--muted)]">Vocabulary</span>
         </button>
         <button
-          className="card flex cursor-pointer flex-col items-center gap-1.5 p-3.5 text-center transition-all hover:border-[var(--accent)] active:scale-95"
+          className="card group flex cursor-pointer flex-col items-center gap-1.5 px-3 py-4 text-center transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-md active:scale-95"
           onClick={() => goTo("dict")}
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-indigo-500/12 text-indigo-600 dark:text-indigo-400">
-            <Headphones className="h-5 w-5" />
-          </div>
-          <span className="text-xs font-bold">ຟັງ</span>
+          <Headphones className="h-6 w-6 text-indigo-600 transition-transform group-hover:scale-110 dark:text-indigo-400" />
+          <span className="text-xs font-bold text-[var(--fg)]">ຟັງ</span>
+          <span className="text-[10px] font-medium text-[var(--muted)]">Listening</span>
         </button>
         <button
-          className="card flex cursor-pointer flex-col items-center gap-1.5 p-3.5 text-center transition-all hover:border-[var(--accent)] active:scale-95"
+          className="card group flex cursor-pointer flex-col items-center gap-1.5 px-3 py-4 text-center transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-md active:scale-95"
           onClick={() => goTo("dialogue")}
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-emerald-500/12 text-emerald-600 dark:text-emerald-400">
-            <MessageCircle className="h-5 w-5" />
-          </div>
-          <span className="text-xs font-bold">ເວົ້າ & ສົນທະນາ</span>
+          <MessageCircle className="h-6 w-6 text-emerald-600 transition-transform group-hover:scale-110 dark:text-emerald-400" />
+          <span className="text-xs font-bold text-[var(--fg)]">ເວົ້າ & ສົນທະນາ</span>
+          <span className="text-[10px] font-medium text-[var(--muted)]">Speaking</span>
         </button>
         <button
-          className="card flex cursor-pointer flex-col items-center gap-1.5 p-3.5 text-center transition-all hover:border-[var(--accent)] active:scale-95"
+          className="card group flex cursor-pointer flex-col items-center gap-1.5 px-3 py-4 text-center transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-md active:scale-95"
           onClick={() => goTo("grammar")}
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-amber-500/12 text-amber-600 dark:text-amber-400">
-            <Pencil className="h-5 w-5" />
-          </div>
-          <span className="text-xs font-bold">ໄວຍາກອນ</span>
+          <Pencil className="h-6 w-6 text-amber-500 transition-transform group-hover:scale-110 dark:text-amber-400" />
+          <span className="text-xs font-bold text-[var(--fg)]">ໄວຍາກອນ</span>
+          <span className="text-[10px] font-medium text-[var(--muted)]">Grammar</span>
         </button>
         <button
-          className="card col-span-2 flex cursor-pointer flex-col items-center gap-1.5 p-3.5 text-center transition-all hover:border-[var(--accent)] active:scale-95 sm:col-span-1"
+          className="card group col-span-2 flex cursor-pointer flex-col items-center gap-1.5 px-3 py-4 text-center transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-md active:scale-95 sm:col-span-1"
           onClick={() => goTo("quiz")}
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-violet-500/12 text-violet-600 dark:text-violet-400">
-            <Trophy className="h-5 w-5" />
-          </div>
-          <span className="text-xs font-bold">ທົດສອບ</span>
+          <Trophy className="h-6 w-6 text-violet-600 transition-transform group-hover:scale-110 dark:text-violet-400" />
+          <span className="text-xs font-bold text-[var(--fg)]">ທົດສອບ</span>
+          <span className="text-[10px] font-medium text-[var(--muted)]">Quiz</span>
         </button>
       </div>
     </div>
