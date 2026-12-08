@@ -278,8 +278,8 @@ export function CourseView() {
       {/* Tab 1: Learning Path (Single-Level Focus) */}
       {section === "path" && currentLevel && currentState && (
         <div className="flex flex-col gap-3">
-          {/* 2-Line Horizontal Level Picker (Level 1 / A1 ... Level 10 / B2) */}
-          <div className="pill-strip card p-1.5">
+          {/* Full-Width Even 10-Level Grid Picker (5x2 mobile, 10x1 desktop) */}
+          <div className="card grid grid-cols-5 gap-1.5 p-2 lg:grid-cols-10">
             {COURSE.map((_, i) => {
               const st = levelStates[i];
               const isSelected = i === currentLi;
@@ -288,21 +288,31 @@ export function CourseView() {
                   key={i}
                   onClick={() => setSelectedLevel(i)}
                   aria-pressed={isSelected}
-                  className={`flex shrink-0 cursor-pointer flex-col items-center rounded-md px-3.5 py-1.5 text-center transition-all active:scale-95 ${
+                  className={`flex w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-md border px-2 py-2 text-center transition-all active:scale-95 ${
                     isSelected
-                      ? "bg-[var(--accent)] text-white shadow-sm"
-                      : "text-[var(--fg)] hover:bg-[var(--surface-2)]"
+                      ? "border-transparent bg-[var(--accent)] text-white shadow-sm"
+                      : st.completed
+                      ? "border-[var(--ok)]/30 bg-[var(--ok-soft)] text-[var(--ok)] hover:border-[var(--ok)]"
+                      : st.unlocked
+                      ? "border-[var(--edge)] bg-[var(--surface-2)] text-[var(--fg)] hover:border-[var(--accent)]"
+                      : "border-transparent bg-transparent text-[var(--muted)] hover:bg-[var(--surface-2)]"
                   }`}
                 >
                   <span className="flex items-center gap-1 text-xs font-bold whitespace-nowrap">
                     {!st.unlocked ? (
-                      <Lock className="h-3 w-3 opacity-70" />
+                      <Lock className="h-3 w-3 opacity-65" />
                     ) : st.completed ? (
                       <CheckCircle2 className={`h-3 w-3 ${isSelected ? "text-white" : "text-[var(--ok)]"}`} />
                     ) : null}
                     ລະດັບ {i + 1}
                   </span>
-                  <span className={`text-[10px] font-semibold ${isSelected ? "text-white/85" : "text-[var(--muted)]"}`}>
+                  <span
+                    className={`rounded px-1.5 py-0.2 text-[10px] font-bold ${
+                      isSelected
+                        ? "bg-white/20 text-white"
+                        : "bg-[var(--paper)]/70 text-[var(--muted)]"
+                    }`}
+                  >
                     {cefrTag(i)}
                   </span>
                 </button>

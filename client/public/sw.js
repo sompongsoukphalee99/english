@@ -1,4 +1,4 @@
-const CACHE_NAME = "lao-english-pwa-v13";
+const CACHE_NAME = "lao-english-pwa-v14";
 const PRECACHE_URLS = ["/", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
