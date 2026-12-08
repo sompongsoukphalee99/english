@@ -27,7 +27,7 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.03);
   --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
   --font-ui: "Noto Sans Lao", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-print: "Andika", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --font-print: "Andika", "Noto Sans Lao", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
   --font-cursive: "Dancing Script", "Segoe Script", cursive;
   color-scheme: light;
 }
@@ -268,21 +268,23 @@ h1, h2, h3 {
   display: none;
 }
 
-.input-field {
-  font-family: var(--font-print);
-  font-size: 0.98rem;
-  padding: 9px 12px;
-  border-radius: 6px;
-  border: 1px solid var(--edge);
-  background-color: var(--paper);
-  color: var(--fg);
-  outline: none;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
-}
+@layer components {
+  .input-field {
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    padding: 9px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--edge);
+    background-color: var(--paper);
+    color: var(--fg);
+    outline: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
 
-.input-field:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  .input-field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {
