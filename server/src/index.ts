@@ -57,9 +57,24 @@ app.route("/api/ai", aiRoutes);
 // Serve built client static files in production
 const CLIENT_DIST = path.resolve(process.cwd(), "..", "client", "dist");
 if (fs.existsSync(CLIENT_DIST)) {
+  // Prevent stale HTML or Service Worker caching across deploys
+  app.use("/*", async (c, next) => {
+    await next();
+    const p = c.req.path;
+    if (p === "/" || p === "/index.html" || p === "/sw.js") {
+      c.header("Cache-Control", "no-cache, no-store, must-revalidate");
+    } else if (p.startsWith("/assets/")) {
+      c.header("Cache-Control", "public, max-age=31536000, immutable");
+    }
+  });
   app.use("/*", serveStatic({ root: path.relative(process.cwd(), CLIENT_DIST) }));
   app.get("*", (c) => {
+    // Never return HTML for missing API endpoints or hashed asset bundles
+    if (c.req.path.startsWith("/api/") || c.req.path.startsWith("/assets/")) {
+      return c.notFound();
+    }
     const html = fs.readFileSync(path.join(CLIENT_DIST, "index.html"), "utf8");
+    c.header("Cache-Control", "no-cache, no-store, must-revalidate");
     return c.html(html);
   });
 }
