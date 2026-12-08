@@ -646,98 +646,175 @@ export function CourseView() {
       {/* Tab 3: Stats, Certificate & Activity Log */}
       {section === "stats" && (
         <div className="flex flex-col gap-3.5">
-          {/* Certificate (Official or Preview Mode) */}
+          {/* Modern-Luxury English Certificate (Official or Preview Mode) */}
           {allCompleted || previewCert ? (
-            <div className="printable-cert relative overflow-hidden rounded-lg border-4 border-double border-[var(--accent)] bg-[var(--paper)] p-6 text-center shadow-md sm:p-10">
-              {!allCompleted && (
-                <div className="no-print absolute right-3 top-3 rounded bg-[var(--mid-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--mid)]">
-                  ໂໝດຕົວຢ່າງ (PREVIEW)
-                </div>
-              )}
+            <div className="printable-cert relative overflow-hidden rounded-lg border border-[#C8A24A]/60 bg-[#FCFBF7] text-[#0B1F3B] shadow-lg dark:bg-[#0D1524] dark:text-[#F8FAFC]">
+              {/* Top Luxury Navy & Gold Accent Bar */}
+              <div className="h-2.5 w-full bg-gradient-to-r from-[#0B1F3B] via-[#C8A24A] to-[#0B1F3B]" />
 
-              {/* Subtle Decorative Corners */}
-              <div className="pointer-events-none absolute inset-2.5 rounded border border-[#D4AF37]/45" />
+              {/* Inner Gold Architectural Frame */}
+              <div className="relative m-3 rounded border border-[#C8A24A]/45 p-6 text-center sm:m-5 sm:p-10">
+                {/* Corner Accents */}
+                <div className="pointer-events-none absolute left-2 top-2 h-5 w-5 border-l-2 border-t-2 border-[#C8A24A]" />
+                <div className="pointer-events-none absolute right-2 top-2 h-5 w-5 border-r-2 border-t-2 border-[#C8A24A]" />
+                <div className="pointer-events-none absolute bottom-2 left-2 h-5 w-5 border-b-2 border-l-2 border-[#C8A24A]" />
+                <div className="pointer-events-none absolute bottom-2 right-2 h-5 w-5 border-b-2 border-r-2 border-[#C8A24A]" />
 
-              <div className="relative flex flex-col items-center gap-3">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#D4AF37] bg-[var(--accent-soft)] text-[var(--accent)] shadow-sm">
-                  <Award className="h-8 w-8" />
-                </div>
-
-                <div>
-                  <div className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#B8860B] dark:text-[#FBBF24]">
-                    Certificate of Completion
-                  </div>
-                  <h2 className="mt-0.5 text-xl font-extrabold tracking-tight text-[var(--fg)] sm:text-2xl">
-                    ໃບປະກາດຈົບຫຼັກສູດພາສາອັງກິດ
-                  </h2>
-                </div>
-
-                <div className="text-xs text-[var(--muted)]">ຂໍມອບໃບປະກາດສະບັບນີ້ໃຫ້ແກ່ / This certifies that</div>
-
-                {allCompleted && !progress.name ? (
-                  <div className="no-print flex gap-2">
-                    <input
-                      className="input-field text-center"
-                      placeholder="ພິມຊື່ຂອງເຈົ້າ"
-                      maxLength={40}
-                      value={nameInput}
-                      onChange={(e) => setNameInput(e.target.value)}
-                    />
-                    <button className="btn btn-primary" onClick={() => setCertName(nameInput)}>
-                      ບັນທຶກ
-                    </button>
-                  </div>
-                ) : (
-                  <div className="border-b-2 border-[#D4AF37]/60 px-6 pb-1 font-cursive text-3xl font-bold text-[var(--accent)] sm:text-4xl">
-                    {progress.name || user?.displayName || "Sompong Soukphalee"}
+                {!allCompleted && (
+                  <div className="no-print absolute right-4 top-4 rounded border border-[#C8A24A]/50 bg-[#C8A24A]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-[#9A7420] dark:text-[#E5C77B]">
+                    Preview Mode
                   </div>
                 )}
 
-                <p className="m-0 max-w-lg text-sm leading-relaxed text-[var(--fg)]">
-                  ໄດ້ສຳເລັດການຮຽນ <strong>ຫຼັກສູດພາສາອັງກິດຄົບວົງຈອນ (Pre-A1 → B2)</strong> ຄົບທັງ{" "}
-                  <strong>{COURSE.length} ລະດັບ ({stats.total} ບົດຮຽນ)</strong> ແລະ ສອບຜ່ານທຸກລະດັບຢ່າງສົມບູນ.
-                </p>
-
-                <div className="mt-2 flex flex-wrap items-center justify-center gap-4 text-xs text-[var(--muted)]">
-                  <span className="rounded bg-[var(--accent-soft)] px-2.5 py-1 font-bold text-[var(--accent)]">
-                    CEFR Level: Pre-A1 → B2
-                  </span>
-                  <span className="tabular-nums">
-                    ວັນທີອອກໃຫ້: {new Date().toLocaleDateString("en-GB")}
-                  </span>
-                  <span className="tabular-nums">
-                    ຄຳສັບທັງໝົດ: {totalWordsCount} ຄຳ
-                  </span>
-                </div>
-
-                <div className="mt-4 flex w-full max-w-md items-end justify-between border-t border-[var(--edge)] pt-4 text-xs">
-                  <div className="text-left">
-                    <div className="font-cursive text-lg font-bold text-[var(--accent)]">Teacher Leo</div>
-                    <div className="text-[11px] text-[var(--muted)]">Lao English Trainer</div>
+                <div className="mx-auto flex max-w-2xl flex-col items-center gap-3.5">
+                  {/* Brand Eyebrow */}
+                  <div className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#9A7420] dark:text-[#E5C77B]">
+                    Lao English Trainer · International Standard
                   </div>
-                  <div className="text-right">
-                    <div className="font-bold text-[var(--fg)]">english.tede.la</div>
-                    <div className="text-[11px] text-[var(--muted)]">Verified Digital Certificate</div>
-                  </div>
-                </div>
 
-                <div className="no-print mt-3 flex flex-wrap justify-center gap-2">
-                  {allCompleted ? (
-                    <button
-                      className="btn btn-primary text-xs"
-                      onClick={() => window.print()}
-                    >
-                      <Printer className="h-3.5 w-3.5" />
-                      ພິມ / ບັນທຶກເປັນ PDF
-                    </button>
+                  {/* Main Title */}
+                  <div className="space-y-1">
+                    <h2 className="font-serif text-2xl font-bold uppercase tracking-[0.14em] text-[#0B1F3B] dark:text-white sm:text-4xl">
+                      Certificate
+                    </h2>
+                    <div className="text-xs font-semibold uppercase tracking-[0.32em] text-[#475569] dark:text-[#94A3B8]">
+                      of Achievement
+                    </div>
+                  </div>
+
+                  <div className="h-px w-24 bg-gradient-to-r from-transparent via-[#C8A24A] to-transparent" />
+
+                  <div className="text-xs font-medium uppercase tracking-[0.18em] text-[#64748B] dark:text-[#94A3B8]">
+                    This certificate is proudly presented to
+                  </div>
+
+                  {/* Recipient Name */}
+                  {allCompleted && !progress.name ? (
+                    <div className="no-print flex gap-2">
+                      <input
+                        className="input-field text-center"
+                        placeholder="Enter your full name in English"
+                        maxLength={40}
+                        value={nameInput}
+                        onChange={(e) => setNameInput(e.target.value)}
+                      />
+                      <button className="btn btn-primary" onClick={() => setCertName(nameInput)}>
+                        Save
+                      </button>
+                    </div>
                   ) : (
-                    <button
-                      className="btn text-xs"
-                      onClick={() => setPreviewCert(false)}
-                    >
-                      ປິດໂໝດຕົວຢ່າງ
-                    </button>
+                    <div className="border-b border-[#C8A24A]/70 px-8 pb-1.5 font-cursive text-4xl font-bold text-[#0B1F3B] dark:text-[#F5D78E] sm:text-5xl">
+                      {progress.name || user?.displayName || "Sompong Soukphalee"}
+                    </div>
                   )}
+
+                  {/* Citation */}
+                  <p className="m-0 max-w-xl text-xs leading-relaxed text-[#334155] dark:text-[#CBD5E1] sm:text-sm">
+                    For successfully completing the{" "}
+                    <strong className="text-[#0B1F3B] dark:text-white">
+                      Comprehensive English Language Program (CEFR Pre-A1 to B2)
+                    </strong>
+                    , mastering all <strong>{COURSE.length} progressive levels</strong>,{" "}
+                    <strong>{stats.total} structured lessons</strong>, and{" "}
+                    <strong>{totalWordsCount} core vocabulary items</strong> with passing examination scores.
+                  </p>
+
+                  {/* 3-Column Credential Metadata */}
+                  <div className="mt-2 grid w-full max-w-lg grid-cols-3 gap-2 rounded border border-[#C8A24A]/30 bg-white/70 px-4 py-2.5 text-center dark:bg-white/5">
+                    <div>
+                      <div className="text-[10px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+                        Proficiency
+                      </div>
+                      <div className="text-xs font-bold text-[#0B1F3B] dark:text-white sm:text-sm">
+                        CEFR B2
+                      </div>
+                    </div>
+                    <div className="border-x border-[#C8A24A]/25">
+                      <div className="text-[10px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+                        Date Issued
+                      </div>
+                      <div className="text-xs font-bold text-[#0B1F3B] dark:text-white tabular-nums sm:text-sm">
+                        {new Date().toLocaleDateString("en-US", {
+                          month: "short",
+                          day: "numeric",
+                          year: "numeric",
+                        })}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+                        Credential ID
+                      </div>
+                      <div className="font-mono text-xs font-bold text-[#9A7420] dark:text-[#E5C77B] sm:text-sm">
+                        LET-{new Date().getFullYear()}-B2
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Signature Row + Official Gold Foil Seal */}
+                  <div className="mt-4 grid w-full max-w-xl grid-cols-3 items-center gap-2 pt-2">
+                    <div className="text-center">
+                      <div className="font-cursive text-xl font-bold text-[#0B1F3B] dark:text-[#E5C77B]">
+                        Teacher Leo
+                      </div>
+                      <div className="mx-auto my-1 h-px w-28 bg-[#C8A24A]/50" />
+                      <div className="text-[10px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+                        Academic Director
+                      </div>
+                    </div>
+
+                    {/* Gold Foil Official Seal SVG */}
+                    <div className="flex justify-center">
+                      <svg viewBox="0 0 88 88" className="h-16 w-16 sm:h-20 sm:w-20" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="goldSeal" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#F5D78E" />
+                            <stop offset="50%" stopColor="#C8A24A" />
+                            <stop offset="100%" stopColor="#8F6B1E" />
+                          </linearGradient>
+                        </defs>
+                        <circle cx="44" cy="44" r="38" fill="url(#goldSeal)" />
+                        <circle cx="44" cy="44" r="32" fill="none" stroke="#FCFBF7" strokeWidth="1.5" strokeDasharray="3 2" />
+                        <circle cx="44" cy="44" r="26" fill="#0B1F3B" />
+                        <text x="44" y="41" textAnchor="middle" fill="#F5D78E" fontSize="11" fontWeight="800" letterSpacing="1.2">
+                          CEFR
+                        </text>
+                        <text x="44" y="55" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="800">
+                          B2
+                        </text>
+                      </svg>
+                    </div>
+
+                    <div className="text-center">
+                      <div className="font-serif text-sm font-bold tracking-wide text-[#0B1F3B] dark:text-white">
+                        english.tede.la
+                      </div>
+                      <div className="mx-auto my-1 h-px w-28 bg-[#C8A24A]/50" />
+                      <div className="text-[10px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+                        Verified Platform
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="no-print mt-3 flex flex-wrap justify-center gap-2">
+                    {allCompleted ? (
+                      <button
+                        className="btn btn-primary text-xs"
+                        onClick={() => window.print()}
+                      >
+                        <Printer className="h-3.5 w-3.5" />
+                        Print / Save as PDF
+                      </button>
+                    ) : (
+                      <button
+                        className="btn text-xs"
+                        onClick={() => setPreviewCert(false)}
+                      >
+                        ປິດໂໝດຕົວຢ່າງ
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
